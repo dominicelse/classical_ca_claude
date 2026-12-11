@@ -22,7 +22,6 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\RCA}{\mathsf{RCA}}
-\newcommand{\QCA}{\mathsf{QCA}}
 \newcommand{\Circ}{\mathsf{Circ}}
 \newcommand{\Cl}{\mathcal{C}}
 \newcommand{\id}{\mathrm{id}}
@@ -47,9 +46,7 @@
   state spaces of arbitrary finite size that may vary from site to site, and we identify
   automata under stabilization by ancillas of arbitrary, spatially varying, finite size. We
   establish the basic structural facts (circuits form a normal subgroup; the stable classes form
-  an abelian group), explain the comparison map to the quantum classification, discuss the
-  one-dimensional case, point out where the classical problem differs from the quantum one, and
-  end with a list of open questions.
+  an abelian group), discuss the one-dimensional case, and end with a list of open questions.
 \end{abstract}
 
 \tableofcontents
@@ -80,10 +77,7 @@ circuit composed with a shift \cite{FreedmanHastings}. In three dimensions there
 QCA that are not circuits even up to shifts \cite{HFH,HaahClifford}. The classical problem has a
 long history of its own in symbolic dynamics and the theory of cellular automata
 \cite{Hedlund,Kari90,Kari96,DurandLose,ToffoliMargolus,BLR}, mostly in the translation-invariant
-setting and without the ``modulo circuits'' viewpoint. The classical problem is not a special
-case of the quantum one: classical circuits form a much smaller class than quantum circuits, so
-a priori there could be more classical classes, and classical automata cannot produce
-entanglement, so many quantum constructions are unavailable.
+setting and without the ``modulo circuits'' viewpoint.
 
 \paragraph{Conventions.} We follow the conventions that have proved most robust in the quantum
 setting \cite{FreedmanHastings,FHH}:
@@ -148,10 +142,7 @@ $A_x\to A'_x$ with $|A_x|=|A'_x|$, is an RCA of spread $0$ from $A$ to $A'$.
   $\alpha^*(\mathcal{A}'_X)\subseteq\mathcal{A}_{N_r(X)}$, and likewise for $(\alpha^{-1})^*$.
   Conversely, by Gelfand duality, every $*$-isomorphism with this locality property comes from a
   unique RCA. Thus an RCA is \emph{exactly} a locality-preserving isomorphism of
-  \emph{commutative} quasi-local algebras, whereas a QCA is a locality-preserving automorphism of
-  the noncommutative quasi-local algebra $\bigotimes_x M_{|A_x|}(\mathbb{C})$
-  \cite{SchumacherWerner,FreedmanHastings}. How RCA sit inside QCA is described in
-  Section~\ref{sec:quantum}.
+  \emph{commutative} quasi-local algebras.
 \end{remark}
 
 %======================================================================
@@ -302,74 +293,6 @@ $\Z^d$ with arbitrary local alphabets, when does there exist an ancilla $B$, wit
 site-dependent finite alphabets, such that $\alpha\otimes\id_B$ is a finite-depth circuit of
 permutation gates?}
 
-\begin{remark}[Variants]
-  Several variants deserve to be considered alongside Problem~\ref{prob:main}:
-  \begin{enumerate}[label=(\alph*)]
-    \item \textbf{Clean ancillas.} Require only $C(\alpha(s),\mathbf 0)=(\beta(s),\mathbf 0)$ for a
-      distinguished ancilla configuration $\mathbf 0$, as in reversible computing (Bennett,
-      Toffoli), with no constraint on other ancilla configurations. Does this coincide with
-      $\sim$?
-    \item \textbf{Restricted gate sets.} Gates acting on at most $k$ sites, or drawn from a fixed
-      universal set.
-    \item \textbf{Symmetric versions.} RCA and circuits required to commute with an on-site
-      action of a finite group $G$ (classical analogs of symmetry-protected QCA).
-    \item \textbf{Translation-invariant versions.} These are the automorphism groups of full
-      shifts studied in symbolic dynamics \cite{Hedlund,BLR}. We do not pursue them here, but note
-      that the translation-invariant problem has additional structure (e.g.\ the action on
-      periodic configurations) that disappears in the present setting.
-  \end{enumerate}
-\end{remark}
-
-%======================================================================
-\section{Comparison with the quantum problem}\label{sec:quantum}
-%======================================================================
-
-Let $\mathcal{H}_x=\mathbb{C}^{A_x}$ with basis $\{|a\rangle\}_{a\in A_x}$. An RCA $\alpha$
-defines a \emph{permutation QCA} $\Phi(\alpha)$: on the quasi-local algebra
-$\bigotimes_x\mathcal{B}(\mathcal{H}_x)$ it acts by conjugation by the (formal) permutation
-operator $U_\alpha|s\rangle=|\alpha(s)\rangle$. If $\alpha$ has spread $r$, then $\Phi(\alpha)$ has
-spread at most $2r$: diagonal operators supported on $X$ go to diagonal operators supported on
-$N_r(X)$, and an off-diagonal local permutation operator supported on $X$ goes to the permutation
-$\alpha\pi\alpha^{-1}$, a gate on $N_{2r}(X)$ (cf.\ the proof of Proposition~\ref{prop:normal});
-these generate the local algebras. A classical gate maps to a quantum gate (a permutation
-matrix), so classical circuits map to quantum circuits; $\Phi$ commutes with stacking, and
-classical ancillas of size $|B_x|$ map to quantum ancillas of dimension $|B_x|$.
-
-\begin{proposition}
-  $\Phi$ induces a group homomorphism
-  \[
-    \Phi_\Lambda:\Cl(\Lambda)\longrightarrow \QCA(\Lambda)/\!\sim ,
-  \]
-  where the target is the group of QCA on $\Lambda$ modulo quantum circuits and stabilization by
-  ancillas of arbitrary, spatially varying, finite dimension. In particular every invariant of
-  QCA modulo quantum circuits is an invariant of RCA modulo classical circuits.
-\end{proposition}
-
-The classification problem then splits naturally into:
-
-\begin{question}[Kernel]\label{q:kernel}
-  Is $\Phi_\Lambda$ injective? That is, is every RCA that is stably a \emph{quantum} circuit also
-  stably a \emph{classical} circuit? A counterexample would be an RCA that can be decomposed into
-  local gates only by passing through entangled intermediate states.
-\end{question}
-
-\begin{question}[Image]\label{q:image}
-  What is the image of $\Phi_\Lambda$? Which classes of QCA contain a permutation QCA? For
-  instance, on $\Z^3$ the known nontrivial QCA \cite{HFH,HaahClifford} are Clifford circuits
-  built from stabilizer models, and are not obviously equivalent to permutation QCA.
-\end{question}
-
-\begin{remark}[What does not transfer]
-  Several quantum tools rely on noncommutativity and have no direct classical analog. The GNVW
-  index is computed from \emph{support algebras}, and the analyses of higher-dimensional QCA use
-  \emph{boundary algebras}, obtained as relative commutants of the image of a half-space algebra
-  \cite{GNVW,FreedmanHastings,HFH}. In a commutative algebra every commutant is everything, so
-  these constructions must be replaced by something else: either one passes through $\Phi$, or
-  one works with partitions of configuration space instead of subalgebras. Conversely, the
-  proof that the quantum classes form a group can be copied verbatim
-  (Proposition~\ref{prop:group}), because it uses only swaps.
-\end{remark}
-
 %======================================================================
 \section{One dimension}
 %======================================================================
@@ -379,7 +302,10 @@ $\sigma_A(s)_x=s_{x-1}$, is an RCA from $A$ to the shifted structure $A'_x=A_{x-
 constant, it is an element of $\RCA(\Z,A)$. More generally, if $A=A^{(1)}\times A^{(2)}$, the
 \emph{partial shift} moving only the $A^{(1)}$ component is an RCA.
 
-Composing $\Phi$ with the GNVW index \cite{GNVW} gives a homomorphism
+An RCA $\alpha$ defines a QCA, namely conjugation by the permutation operator
+$|s\rangle\mapsto|\alpha(s)\rangle$ on $\bigotimes_x\mathbb{C}^{A_x}$, and classical circuits
+and ancillas map to quantum circuits and ancillas. Composing with the GNVW index \cite{GNVW}
+therefore gives a homomorphism
 \[
   \ind:\Cl(\Z)\to\Q_{>0}^{\times},
   \qquad \ind(\text{partial shift of a constant component } A^{(1)})=|A^{(1)}|^{\pm1},
@@ -425,15 +351,11 @@ for $\ind$.
   \item \textbf{Two dimensions.} Is every RCA on $\Z^2$ stably a classical circuit composed with
     (partial) shifts, as in the quantum result of Freedman--Hastings \cite{FreedmanHastings}?
   \item \textbf{Three and more dimensions.} Is there an RCA on $\Z^d$, $d\ge3$, that is not
-    stably a circuit composed with shifts? Is there one whose image under $\Phi$ is a nontrivial
-    QCA (Question~\ref{q:image})?
-  \item \textbf{Classical versus quantum circuits.} Is $\Phi_\Lambda$ injective
-    (Question~\ref{q:kernel})? In particular, if a permutation QCA is stably a quantum circuit,
-    is the RCA stably a classical circuit?
+    stably a circuit composed with shifts?
   \item \textbf{Role of the ancillas.} Is stabilization necessary, i.e.\ are there RCA that are
     not circuits but become circuits after tensoring with the identity on an ancilla? Do the
     answers change if alphabets are required to be uniformly bounded
-    (Remark~\ref{rem:bounded}), or if only clean ancillas are allowed?
+    (Remark~\ref{rem:bounded})?
   \item \textbf{Functoriality and geometry.} Is $\Lambda\mapsto\Cl(\Lambda)$ an invariant of
     coarse geometry? Is there a relation between $\Cl(\Z^{d})$ and $\Cl(\Z^{d+1})$ (an
     $\Omega$-spectrum structure), as has been suggested in the quantum setting (cf.\
