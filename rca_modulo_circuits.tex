@@ -44,12 +44,12 @@
   note sets up the analogous problem for \emph{reversible classical} cellular automata (RCA),
   where gates are permutations of the configurations of finite blocks. We work throughout
   without translation invariance, on a general metric space of bounded geometry. Local state
-  spaces have arbitrary finite size, varying from site to site but uniformly bounded, and we
+  spaces have arbitrary finite size, varying from site to site with no uniform bound, and we
   identify automata under stabilization by ancillas of the same kind. We establish the basic
   structural facts (circuits form a normal subgroup; the stable classes form an abelian group)
-  and discuss the one-dimensional case. We show that the uniform bound is essential: without it,
-  an Eilenberg swindle makes every shift trivial in dimension $d\ge2$. We end with a list of open
-  questions.
+  and discuss the one-dimensional case, where shifts are nontrivial. In dimension $d\ge2$, by
+  contrast, an Eilenberg swindle shows that every shift is stably a circuit. We relate the
+  problem to controlled algebra and negative $K$-theory, and end with a list of open questions.
 \end{abstract}
 
 \tableofcontents
@@ -88,11 +88,10 @@ setting \cite{FreedmanHastings,FHH}:
   \item \textbf{No translation invariance.} Automata and circuits are arbitrary subject to
     uniform locality bounds; the underlying space need not be a lattice.
   \item \textbf{Arbitrary local state spaces.} Each site carries a finite alphabet whose size
-    may vary from site to site, subject to a uniform bound.
+    may vary from site to site, with no uniform bound.
   \item \textbf{Stabilization by arbitrary ancillas.} Two automata are identified if they
     differ by a circuit after each is tensored with the identity on ancillas of arbitrary finite
-    size, which may also vary from site to site, again subject to a uniform bound. The bound is
-    essential (Section~\ref{sec:swindle}).
+    size, which may also vary from site to site, again with no uniform bound.
 \end{itemize}
 
 %======================================================================
@@ -105,13 +104,8 @@ Let $(\Lambda,\dist)$ be a countable metric space of \emph{bounded geometry}: fo
 is a bound $N(r)<\infty$ on the number of points in any ball of radius $r$. The main example is
 $\Lambda=\Z^d$ (or a subset of it, such as a half-space or a slab). To each site
 $x\in\Lambda$ we attach a finite nonempty set $A_x$ (the \emph{local alphabet}). We call the
-assignment $A=(A_x)_{x\in\Lambda}$ a \emph{local structure} on $\Lambda$ if it is uniformly
-bounded,
-\[
-  \sup_{x\in\Lambda}|A_x|<\infty ,
-\]
-and the sizes $|A_x|$ are otherwise arbitrary. The uniform bound cannot be dropped without
-changing the problem (Section~\ref{sec:swindle}). The \emph{configuration space} is
+assignment $A=(A_x)_{x\in\Lambda}$ a \emph{local structure} on $\Lambda$. No uniform bound on
+$|A_x|$ is imposed. The \emph{configuration space} is
 \[
   \Omega(A) = \prod_{x\in\Lambda} A_x ,
 \]
@@ -221,8 +215,8 @@ factor and trivially on the second.
 
 \begin{definition}[Stable circuit equivalence]\label{def:equiv}
   Let $\alpha\in\RCA(\Lambda,A)$ and $\beta\in\RCA(\Lambda,A')$. We say $\alpha\sim\beta$ if
-  there exist local structures $B,B'$ on $\Lambda$ (of arbitrary finite sizes, varying with $x$,
-  but uniformly bounded) with
+  there exist local structures $B,B'$ on $\Lambda$ (of arbitrary finite sizes, varying with $x$)
+  with
   \[
     |A_x|\,|B_x| = |A'_x|\,|B'_x| \qquad\text{for all } x\in\Lambda,
   \]
@@ -248,12 +242,6 @@ preserves the relation, and it follows that $\sim$ is an equivalence relation.
   $\Lambda$, rather than one for each choice of local alphabets. It also makes the problem
   invariant under coarse-graining (grouping sites into clusters of bounded diameter), which in
   the absence of translation invariance automatically produces site-dependent alphabets.
-\end{remark}
-
-\begin{remark}[Why the bound]\label{rem:bounded}
-  The uniform bound on ancillas is not a technicality. If ancillas of unbounded size are allowed,
-  then in dimension $d\ge2$ every shift becomes stably a circuit (Theorem~\ref{thm:swindle}),
-  whereas with the bound shifts are nontrivial (Proposition~\ref{prop:shift-nontrivial}).
 \end{remark}
 
 \begin{proposition}\label{prop:group}
@@ -297,8 +285,8 @@ We can now state the problem.
 \end{problem}
 
 Concretely, Problem~\ref{prob:main} asks for a complete answer to: \emph{given an RCA $\alpha$ on
-$\Z^d$ with uniformly bounded local alphabets, when does there exist an ancilla $B$, with
-uniformly bounded site-dependent finite alphabets, such that $\alpha\otimes\id_B$ is a finite-depth circuit of
+$\Z^d$ with arbitrary local alphabets, when does there exist an ancilla $B$, with arbitrary
+site-dependent finite alphabets, such that $\alpha\otimes\id_B$ is a finite-depth circuit of
 permutation gates?}
 
 %======================================================================
@@ -350,13 +338,13 @@ for $\ind$.
 \end{remark}
 
 %======================================================================
-\section{Why the alphabets must be bounded: shifts and the swindle}\label{sec:swindle}
+\section{Shifts are trivial in dimension \texorpdfstring{$d\ge2$}{d>=2}}\label{sec:swindle}
 %======================================================================
 
-In this section we explain why Definition~\ref{def:equiv} requires the ancillas to be
-\emph{uniformly bounded}. Dropping that requirement makes every shift trivial in dimension
-$d\ge2$, by an Eilenberg-swindle argument that pushes information off to infinity in a direction
-transverse to the shift.
+In this section we show that every shift is trivial in $\Cl(\Z^d)$ for $d\ge2$. The proof is an
+Eilenberg swindle that pushes information off to infinity in a direction transverse to the
+shift. It uses ancillas whose sizes grow without bound, which Definition~\ref{def:equiv}
+allows.
 
 \subsection{Shifts and partial shifts}
 
@@ -371,12 +359,7 @@ It is an RCA of spread $|v|$. Since $\sigma_v\sigma_w=\sigma_{v+w}$, in $\Cl(\Z^
 $[\sigma_v]=\sum_i v_i[\sigma_{e_i}]$, so it suffices to consider unit shifts along coordinate
 directions. The shift of a constant local structure $E$ is the case where $F$ is trivial.
 
-\subsection{Unbounded ancillas trivialize shifts}
-
-Let $\Cl^{\mathrm{ub}}(\Z^d)$ denote the group obtained as in Proposition~\ref{prop:group}, but
-allowing local structures (system and ancilla) of arbitrary finite size with no uniform bound.
-The proofs of Section~\ref{sec:equiv} go through verbatim, because the depth bound in
-Lemma~\ref{lem:commuting} does not depend on the sizes of the alphabets.
+\subsection{The swindle}
 
 \begin{lemma}[Conveyor belt]\label{lem:conveyor}
   Let $K$ be any finite set, and consider two copies (``tapes'') of $K$ on each site of a line
@@ -395,7 +378,7 @@ Lemma~\ref{lem:commuting} does not depend on the sizes of the alphabets.
 \end{proof}
 
 \begin{theorem}[Swindle]\label{thm:swindle}
-  Let $d\ge2$. Every partial shift $\sigma_v$ on $\Z^d$ is trivial in $\Cl^{\mathrm{ub}}(\Z^d)$.
+  Let $d\ge2$. Every partial shift $\sigma_v$ on $\Z^d$ is trivial in $\Cl(\Z^d)$.
   Explicitly, for $\sigma=\sigma_{e_1}$ there is an ancilla $B$ with
   $|B_x|=n^{a(x_2)}$, where $a(u)=u$ for $u\ge0$ and $a(u)=-u-1$ for $u<0$, such that
   $\sigma\otimes\id_B$ is a circuit of depth at most $6$ and range $2$.
@@ -447,40 +430,9 @@ Lemma~\ref{lem:commuting} does not depend on the sizes of the alphabets.
   information can be pushed to infinity, and it needs ancilla alphabets growing like
   $n^{|x_2|}$. Neither ingredient is available in one dimension. There the GNVW index across a
   cut is computed from finitely many sites near the cut, every circuit has index $1$ at every
-  cut, and idle ancillas do not change it. So the one-dimensional shift is nontrivial even in
-  $\Cl^{\mathrm{ub}}(\Z)$.
+  cut, and idle ancillas do not change it. So the one-dimensional shift is nontrivial in
+  $\Cl(\Z)$.
 \end{remark}
-
-\subsection{Bounded alphabets: shifts are nontrivial}
-
-With the uniform bound of Definition~\ref{def:equiv}, the swindle is impossible.
-
-\begin{proposition}\label{prop:shift-nontrivial}
-  Let $d\ge1$ and $n=|E|\ge2$. Then $[\sigma_{e_1}]\neq0$ in $\Cl(\Z^d)$.
-\end{proposition}
-
-\begin{proof}[Sketch]
-  For $d=1$ this follows from the GNVW index (Section~\ref{sec:1d}). For $d\ge2$ suppose
-  $\sigma\otimes\id_B=C$ with $C$ a circuit of depth $D$ and range $R$, and with all alphabets
-  bounded by $M$. Consider the slab
-  $S_L=\{x\in\Z^d:0\le x_2<L,\ |x_j|\le L \text{ for } 3\le j\le d\}$
-  (unbounded only in the $x_1$-direction), viewed as a one-dimensional chain whose sites are its
-  cross-sections. The restriction $\sigma_S$ of $\sigma\otimes\id_B$ to $S_L$ is a 1D automaton of
-  GNVW index $n^{|\text{cross-section}|}$. Let $C_S$ be the circuit consisting of those gates of
-  $C$ that lie entirely in $S_L$; it is a 1D circuit, of index $1$. Then
-  $\beta=\sigma_S^{-1}C_S$ is a 1D automaton that acts as the identity on sites at distance more
-  than $w=O(DR)$ from the boundary of the cross-section. It leaves the remaining sites unchanged,
-  and on the boundary layer it acts depending only on that layer and its neighborhood, so it is
-  a 1D automaton on a slightly thicker boundary layer, tensored with the identity elsewhere.
-  Its index is therefore that of the boundary-layer automaton. Since the boundary layer has $O(w L^{d-2})$ sites per
-  cross-section, $|\log\ind\beta|=O(wL^{d-2}\log M)$. On the other hand
-  $\log\ind\beta=-|\text{cross-section}|\log n$, which is of order $L^{d-1}\log n$. This is a
-  contradiction for large $L$.
-\end{proof}
-
-The proof shows where the uniform bound enters. In the swindle of Theorem~\ref{thm:swindle}, the
-ancillas near the boundary of the slab have size about $n^{L}$, exactly enough to absorb the bulk
-flow.
 
 %======================================================================
 \section{Connections with controlled algebra and negative \texorpdfstring{$K$}{K}-theory}\label{sec:K}
@@ -489,7 +441,7 @@ flow.
 The swindle of Theorem~\ref{thm:swindle} is the same mechanism that underlies Pedersen and
 Weibel's construction of negative algebraic $K$-theory from categories of modules over $\Z^d$
 with bounded morphisms \cite{Pedersen84,PedersenWeibel}. In this section we make the connection
-precise for \emph{linear} automata, where the classification with unbounded ancillas is computed
+precise for \emph{linear} automata, where the classification is computed
 by negative $K$-theory. We then formulate the nonlinear generalization. Throughout, $R$ is a
 finite unital ring, so that free $R$-modules of finite rank are finite sets and can serve as
 local alphabets.
@@ -538,7 +490,7 @@ Stacking of local structures, $A\times B$, is the direct sum $\bigoplus_x(A_x\op
   $r$ is given by such a family, and so is its inverse.
 \end{proof}
 
-Let $\Cl^{\mathrm{lin,ub}}_R(\Z^d)$ be the group of linear RCA on $\Z^d$ with linear local
+Let $\Cl^{\mathrm{lin}}_R(\Z^d)$ be the group of linear RCA on $\Z^d$ with linear local
 structures of unbounded rank, modulo stable equivalence by linear circuits and linear ancillas
 of unbounded rank. The proofs of Propositions~\ref{prop:normal} and~\ref{prop:group} apply
 verbatim, since swaps and conjugates of linear gates are linear.
@@ -547,7 +499,7 @@ verbatim, since swaps and conjugates of linear gates are linear.
   For $d\ge1$ the natural map $\alpha\mapsto[\alpha]\in K_1(\mathcal{C}_d(R))$ induces an
   isomorphism
   \[
-    \Cl^{\mathrm{lin,ub}}_R(\Z^d)\;\cong\;K_1(\mathcal{C}_d(R))\;\cong\;K_{1-d}(R).
+    \Cl^{\mathrm{lin}}_R(\Z^d)\;\cong\;K_1(\mathcal{C}_d(R))\;\cong\;K_{1-d}(R).
   \]
 \end{proposition}
 
@@ -575,8 +527,8 @@ verbatim, since swaps and conjugates of linear gates are linear.
 \end{proof}
 
 \begin{corollary}
-  Let $R$ be a finite ring. Then $\Cl^{\mathrm{lin,ub}}_R(\Z)\cong K_0(R)$, and
-  $\Cl^{\mathrm{lin,ub}}_R(\Z^d)=0$ for $d\ge2$.
+  Let $R$ be a finite ring. Then $\Cl^{\mathrm{lin}}_R(\Z)\cong K_0(R)$, and
+  $\Cl^{\mathrm{lin}}_R(\Z^d)=0$ for $d\ge2$.
 \end{corollary}
 
 \begin{proof}
@@ -588,7 +540,7 @@ This is consistent with the results above. For $d=1$ the GNVW index of a linear 
 through $K_0(R)\to\Q^\times_{>0}$, $[P]\mapsto|P|$, and the generator $[R]$ corresponds to the
 shift of one copy of $R$. For $d\ge2$ the vanishing matches the swindle of
 Theorem~\ref{thm:swindle}. In this sense negative $K$-theory computes the linear part of the
-unbounded classification. For finite coefficient rings, however, the negative $K$-groups proper
+classification. For finite coefficient rings, however, the negative $K$-groups proper
 ($K_{-n}$, $n\ge1$) vanish. Classical alphabets are finite, so negative $K$-groups of
 non-finite rings (for which $K_{-1}$ can be nonzero, e.g.\ for singular curves) do not enter
 directly.
@@ -600,11 +552,10 @@ the additive category $\mathcal{C}_d(R)$ under $\oplus$ is replaced by a symmetr
 category of local structures under $\times$.
 
 \begin{definition}
-  Let $\mathcal{R}_d^{\mathrm{ub}}$ be the symmetric monoidal groupoid whose objects are local
+  Let $\mathcal{R}_d$ be the symmetric monoidal groupoid whose objects are local
   structures on $\Z^d$ (unbounded sizes allowed), whose morphisms are RCA between them, and whose
-  monoidal product is $\times$. Let $\mathbb{K}_d=K(\mathcal{R}_d^{\mathrm{ub}})$ denote its
-  group-completion $K$-theory spectrum. Define $\mathcal{R}_d$ and $K(\mathcal{R}_d)$ in the same
-  way with uniformly bounded local structures.
+  monoidal product is $\times$. Let $\mathbb{K}_d=K(\mathcal{R}_d)$ denote its
+  group-completion $K$-theory spectrum.
 \end{definition}
 
 For $d=0$ the category $\mathcal{R}_0$ is the groupoid of nonempty finite sets and bijections
@@ -619,53 +570,34 @@ analog of $K_1(\mathcal{C}_1(R))\cong K_0(R)$, and suggests:
 \begin{conjecture}[Classical Pedersen--Weibel delooping]\label{conj:PW}
   \leavevmode
   \begin{enumerate}[label=(\roman*)]
-    \item $\Cl^{\mathrm{ub}}(\Z^d)\cong\pi_1\mathbb{K}_d$. In other words, stably and with
+    \item $\Cl(\Z^d)\cong\pi_1\mathbb{K}_d$. In other words, stably and with
       unbounded ancillas, the circuits are exactly the automorphisms that vanish in
       $\pi_1$, as in the linear case (Proposition~\ref{prop:linear-K}).
     \item The spectra $\mathbb{K}_d$ form a nonconnective delooping,
       $\mathbb{K}_d\simeq\Omega\mathbb{K}_{d+1}$ (at least on $\pi_i$ for $i\ge0$), so that
       \[
-        \Cl^{\mathrm{ub}}(\Z^d)\;\cong\;\pi_{1-d}\,\mathbb{K}_0^{-\infty},
+        \Cl(\Z^d)\;\cong\;\pi_{1-d}\,\mathbb{K}_0^{-\infty},
       \]
       where $\mathbb{K}_0^{-\infty}$ is the nonconnective spectrum so obtained.
   \end{enumerate}
 \end{conjecture}
 
-Part~(ii) for $d=1$ is Conjecture~\ref{conj:1d} in the unbounded setting. For $d\ge2$ it asks
-whether $\Cl^{\mathrm{ub}}(\Z^d)$ is a ``negative $K$-group'' of the symmetric monoidal
+Part~(ii) for $d=1$ is Conjecture~\ref{conj:1d}. For $d\ge2$ it asks
+whether $\Cl(\Z^d)$ is a ``negative $K$-group'' of the symmetric monoidal
 category of finite sets under $\times$. Theorem~\ref{thm:swindle} shows that the classes of
 shifts vanish in these groups, as they must if the half-space categories are flasque. The
 natural proof strategy is to copy Pedersen--Weibel: show that RCA supported on a half-space form
 a flasque category, using the swindle, and use the resulting fibration of
-``germs at infinity'' to relate $\mathcal{R}_{d+1}^{\mathrm{ub}}$ to $\mathcal{R}_d^{\mathrm{ub}}$.
+``germs at infinity'' to relate $\mathcal{R}_{d+1}$ to $\mathcal{R}_d$.
 The main obstacle is that the Pedersen--Weibel quotient construction uses kernels, cokernels and
 idempotent completion in additive categories, which have no direct analog for sets under
 $\times$.
 
 More generally, following Carlsson--Pedersen \cite{CarlssonPedersen}, one can define
-$\mathcal{R}^{\mathrm{ub}}_\Lambda$ for any bounded-geometry metric space $\Lambda$, and ask whether
-$\Lambda\mapsto K(\mathcal{R}^{\mathrm{ub}}_\Lambda)$ is a coarse homology theory with coefficients
-in $\mathbb{K}_0^{-\infty}$, so that $\Cl^{\mathrm{ub}}(\Lambda)$ would be computed by coarse
+$\mathcal{R}_\Lambda$ for any bounded-geometry metric space $\Lambda$, and ask whether
+$\Lambda\mapsto K(\mathcal{R}_\Lambda)$ is a coarse homology theory with coefficients
+in $\mathbb{K}_0^{-\infty}$, so that $\Cl(\Lambda)$ would be computed by coarse
 homology of $\Lambda$.
-
-\subsection{The bounded setting}
-
-The classification of Problem~\ref{prob:main} uses uniformly bounded local structures. In the
-linear case this corresponds to the non-full subcategory $\mathcal{C}_d^{b}(R)\subset\mathcal{C}_d(R)$
-of objects with $\sup_x\operatorname{rank}M_x<\infty$. Here half-spaces are no longer flasque, the
-Pedersen--Weibel computation does not apply, and by Proposition~\ref{prop:shift-nontrivial} the
-group $K_1(\mathcal{C}^b_d(R))$ is nonzero for all $d\ge1$, detecting at least shifts. Unlike in
-$\mathcal{C}_d(R)$, linear layers $\bigoplus_jg_j$ need not have trivial class in
-$K_1(\mathcal{C}^b_d(R))$, since the argument above used flasqueness. The group relevant to the
-bounded linear classification is therefore the quotient of $K_1(\mathcal{C}^b_d(R))$ by the classes
-of layers. The natural
-expectation is that bounded controlled $K$-theory is related to uniform invariants of $\Z^d$, such as
-the uniformly finite homology of Block and Weinberger \cite{BlockWeinberger}, rather than to
-negative $K$-theory of $R$. Computing $K_1(\mathcal{C}^b_d(R))$, and comparing the forgetful maps
-\[
-  K_1(\mathcal{C}^b_d(R))\;\longrightarrow\;\Cl(\Z^d)\;\longrightarrow\;\Cl^{\mathrm{ub}}(\Z^d),
-\]
-is a concrete first step towards Problem~\ref{prob:main}.
 
 %======================================================================
 \section{Open questions}
@@ -674,22 +606,19 @@ is a concrete first step towards Problem~\ref{prob:main}.
 \begin{enumerate}[label=\textbf{Q\arabic*.}]
   \item \textbf{One dimension.} Prove Conjecture~\ref{conj:1d}. Give a purely classical
     (combinatorial) formula for the index of a one-dimensional RCA.
-  \item \textbf{Two dimensions.} Is every RCA on $\Z^2$ stably a classical circuit composed with
-    (partial) shifts, as in the quantum result of Freedman--Hastings \cite{FreedmanHastings}?
-  \item \textbf{Three and more dimensions.} Is there an RCA on $\Z^d$, $d\ge3$, that is not
-    stably a circuit composed with shifts?
+  \item \textbf{Two dimensions.} Is $\Cl(\Z^2)=0$, i.e.\ is every RCA on $\Z^2$ stably a
+    classical circuit? By Theorem~\ref{thm:swindle} shifts are, so this is the classical analog of
+    the quantum result of Freedman--Hastings \cite{FreedmanHastings} that 2D QCA are circuits up
+    to shifts.
+  \item \textbf{Three and more dimensions.} Is $\Cl(\Z^d)\neq0$ for some $d\ge3$?
   \item \textbf{Role of the ancillas.} Is stabilization necessary, i.e.\ are there RCA that are
-    not circuits but become circuits after tensoring with the identity on an ancilla? What is
-    the group $\Cl^{\mathrm{ub}}(\Z^d)$ of Section~\ref{sec:swindle}, defined without the uniform
-    bound? Is it trivial for $d\ge2$?
+    not circuits but become circuits after tensoring with the identity on an ancilla?
   \item \textbf{Functoriality and geometry.} Is $\Lambda\mapsto\Cl(\Lambda)$ an invariant of
     coarse geometry? Is there a relation between $\Cl(\Z^{d})$ and $\Cl(\Z^{d+1})$ (an
     $\Omega$-spectrum structure), as has been suggested in the quantum setting (cf.\
     \cite{FHH})? What are the classical analogs of the boundary maps used there?
-  \item \textbf{$K$-theory.} Prove Conjecture~\ref{conj:PW}, or compute $\Cl^{\mathrm{ub}}(\Z^d)$
-    for $d\ge2$ directly. Compute $K_1(\mathcal{C}^b_d(R))$ for the bounded Pedersen--Weibel
-    category and its quotient by the classes of linear layers, and determine its image in
-    $\Cl(\Z^d)$.
+  \item \textbf{$K$-theory.} Prove Conjecture~\ref{conj:PW}, or compute $\Cl(\Z^d)$
+    for $d\ge2$ directly.
 \end{enumerate}
 
 %======================================================================
@@ -704,11 +633,6 @@ J.\ Comput.\ System Sci.\ \textbf{77} (2011), 372--378.
 H.~Bass,
 \emph{Algebraic $K$-theory},
 W.~A.~Benjamin, New York, 1968.
-
-\bibitem{BlockWeinberger}
-J.~Block and S.~Weinberger,
-\emph{Aperiodic tilings, positive scalar curvature and amenability of spaces},
-J.\ Amer.\ Math.\ Soc.\ \textbf{5} (1992), 907--918.
 
 \bibitem{CarlssonPedersen}
 G.~Carlsson and E.~K.~Pedersen,
