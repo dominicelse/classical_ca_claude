@@ -11,6 +11,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{problem}[theorem]{Problem}
@@ -482,6 +483,191 @@ ancillas near the boundary of the slab have size about $n^{L}$, exactly enough t
 flow.
 
 %======================================================================
+\section{Connections with controlled algebra and negative \texorpdfstring{$K$}{K}-theory}\label{sec:K}
+%======================================================================
+
+The swindle of Theorem~\ref{thm:swindle} is the same mechanism that underlies Pedersen and
+Weibel's construction of negative algebraic $K$-theory from categories of modules over $\Z^d$
+with bounded morphisms \cite{Pedersen84,PedersenWeibel}. In this section we make the connection
+precise for \emph{linear} automata, where the classification with unbounded ancillas is computed
+by negative $K$-theory. We then formulate the nonlinear generalization. Throughout, $R$ is a
+finite unital ring, so that free $R$-modules of finite rank are finite sets and can serve as
+local alphabets.
+
+\subsection{The Pedersen--Weibel category}
+
+Recall \cite{Pedersen84,PedersenWeibel} the additive category $\mathcal{C}_d(R)$. Its objects are
+$\Z^d$-graded free $R$-modules $M=\bigoplus_{x\in\Z^d}M_x$ with each $M_x$ free of finite rank,
+and \emph{no uniform bound} on the ranks. A morphism $\varphi:M\to N$ is a family of $R$-linear
+maps $\varphi_{yx}:M_x\to N_y$ of \emph{bounded propagation}: there is an $r$ with
+$\varphi_{yx}=0$ whenever $|x-y|>r$. Pedersen showed \cite{Pedersen84} that
+\[
+  K_1(\mathcal{C}_d(R))\;\cong\;K_{1-d}(R)\qquad(d\ge1),
+\]
+where $K_0(R)$ is the Grothendieck group of finitely generated projective modules and $K_{-n}(R)$,
+$n\ge1$, are Bass's negative $K$-groups \cite{Bass}. More generally, Pedersen--Weibel showed that
+the $K$-theory spectra of the $\mathcal{C}_d(R)$ form a nonconnective delooping of $K(R)$,
+$K(\mathcal{C}_{d}(R))\simeq\Omega K(\mathcal{C}_{d+1}(R))$ \cite{PedersenWeibel}. Carlsson and
+Pedersen extended this to categories $\mathcal{C}_X(R)$ over general proper metric spaces $X$,
+whose $K$-theory is a coarse homology theory of $X$ \cite{CarlssonPedersen}.
+
+The key input is the flasqueness of half-spaces: the full subcategory of objects supported in
+a half-space $H\subset\Z^d$ admits an endofunctor $T$ with $T\cong\id\oplus T$, namely
+$T(M)=\bigoplus_{k\ge0}(\text{translate of }M\text{ by }k\,e)$ for $e$ pointing into $H$. It
+therefore has vanishing $K$-theory. This is an Eilenberg swindle, and it requires the
+unbounded ranks allowed in $\mathcal{C}_d(R)$, exactly as in Theorem~\ref{thm:swindle}.
+
+\subsection{Linear automata}
+
+Call a local structure \emph{linear} if $A_x=R^{n_x}$ for some $n_x\ge0$, and an RCA between
+linear local structures \emph{linear} if it is $R$-linear. A \emph{linear circuit} is a circuit
+whose gates are $R$-linear automorphisms of the modules $\bigoplus_{x\in S}A_x$ on their blocks.
+Stacking of local structures, $A\times B$, is the direct sum $\bigoplus_x(A_x\oplus B_x)$.
+
+\begin{lemma}\label{lem:linear-dictionary}
+  Linear RCA from $A$ to $A'$ are the same as isomorphisms $M_A\to M_{A'}$ in $\mathcal{C}_d(R)$,
+  where $M_A=\bigoplus_x A_x$. The radius of the RCA is the propagation of the morphism.
+\end{lemma}
+
+\begin{proof}
+  A bounded-propagation family $(\varphi_{yx})$ acts both on finitely supported vectors
+  ($\bigoplus_xA_x$) and on all configurations ($\prod_xA_x$), because each output is a finite
+  sum. The condition that $\alpha(s)_y$ depends only on $s|_{N_r(y)}$ is the condition
+  $\varphi_{yx}=0$ for $|x-y|>r$. A bounded-propagation automorphism with bounded-propagation
+  inverse is bijective on both $\bigoplus$ and $\prod$. Conversely, an $R$-linear RCA of radius
+  $r$ is given by such a family, and so is its inverse.
+\end{proof}
+
+Let $\Cl^{\mathrm{lin,ub}}_R(\Z^d)$ be the group of linear RCA on $\Z^d$ with linear local
+structures of unbounded rank, modulo stable equivalence by linear circuits and linear ancillas
+of unbounded rank. The proofs of Propositions~\ref{prop:normal} and~\ref{prop:group} apply
+verbatim, since swaps and conjugates of linear gates are linear.
+
+\begin{proposition}\label{prop:linear-K}
+  For $d\ge1$ the natural map $\alpha\mapsto[\alpha]\in K_1(\mathcal{C}_d(R))$ induces an
+  isomorphism
+  \[
+    \Cl^{\mathrm{lin,ub}}_R(\Z^d)\;\cong\;K_1(\mathcal{C}_d(R))\;\cong\;K_{1-d}(R).
+  \]
+\end{proposition}
+
+\begin{proof}[Sketch]
+  \emph{Well defined.} Classes in $K_1$ of an additive category are additive under composition
+  and direct sum, and identities are trivial, so it suffices to show that every linear layer
+  $\bigoplus_j g_j$ has trivial class. Assign each gate to $H=\{x_1\ge0\}$ or to its complement,
+  according to the position of its support. This writes the layer as $g_H\oplus g_{H^c}$, with
+  $g_H$ an automorphism of an object supported near $H$, and similarly for $g_{H^c}$. Both
+  classes vanish by flasqueness of half-spaces.
+
+  \emph{Injective.} For an additive category in which any two objects are summands of a third,
+  $K_1$ is the colimit over objects of $\mathrm{Aut}(M)$ modulo the subgroup generated by
+  elementary automorphisms $\begin{psmallmatrix}1&\psi\\0&1\end{psmallmatrix}$ of decompositions
+  $M=M_1\oplus M_2$ (Whitehead's lemma). Here $\psi:M_2\to M_1$ has bounded propagation. Such an
+  elementary automorphism is a linear circuit: it is the product over $x$ of the maps
+  $1+\psi|_{(M_2)_x}$, which commute because $\psi^2=0$ in the block decomposition, and which are
+  linear gates on $\{x\}\cup N_r(x)$, so Lemma~\ref{lem:commuting} applies. Hence a linear RCA
+  with trivial $K_1$-class is stably a linear circuit.
+
+  \emph{Surjective.} Every class in $K_1(\mathcal{C}_d(R))$ is represented by an automorphism
+  of some object, i.e.\ by a linear RCA (Lemma~\ref{lem:linear-dictionary}).
+
+  The second isomorphism is Pedersen's theorem \cite{Pedersen84}.
+\end{proof}
+
+\begin{corollary}
+  Let $R$ be a finite ring. Then $\Cl^{\mathrm{lin,ub}}_R(\Z)\cong K_0(R)$, and
+  $\Cl^{\mathrm{lin,ub}}_R(\Z^d)=0$ for $d\ge2$.
+\end{corollary}
+
+\begin{proof}
+  A finite ring is artinian, so it has Krull dimension $0$. By Weibel's conjecture, proved by
+  Kerz--Strunk--Tamme \cite{KST}, $K_{-n}(R)=0$ for $n>\dim R$, i.e.\ for all $n\ge1$.
+\end{proof}
+
+This is consistent with the results above. For $d=1$ the GNVW index of a linear automaton factors
+through $K_0(R)\to\Q^\times_{>0}$, $[P]\mapsto|P|$, and the generator $[R]$ corresponds to the
+shift of one copy of $R$. For $d\ge2$ the vanishing matches the swindle of
+Theorem~\ref{thm:swindle}. In this sense negative $K$-theory computes the linear part of the
+unbounded classification. For finite coefficient rings, however, the negative $K$-groups proper
+($K_{-n}$, $n\ge1$) vanish. Classical alphabets are finite, so negative $K$-groups of
+non-finite rings (for which $K_{-1}$ can be nonzero, e.g.\ for singular curves) do not enter
+directly.
+
+\subsection{Generalizing Pedersen--Weibel beyond linear automata}
+
+The linear dictionary suggests a nonlinear analog of the Pedersen--Weibel construction, in which
+the additive category $\mathcal{C}_d(R)$ under $\oplus$ is replaced by a symmetric monoidal
+category of local structures under $\times$.
+
+\begin{definition}
+  Let $\mathcal{R}_d^{\mathrm{ub}}$ be the symmetric monoidal groupoid whose objects are local
+  structures on $\Z^d$ (unbounded sizes allowed), whose morphisms are RCA between them, and whose
+  monoidal product is $\times$. Let $\mathbb{K}_d=K(\mathcal{R}_d^{\mathrm{ub}})$ denote its
+  group-completion $K$-theory spectrum. Define $\mathcal{R}_d$ and $K(\mathcal{R}_d)$ in the same
+  way with uniformly bounded local structures.
+\end{definition}
+
+For $d=0$ the category $\mathcal{R}_0$ is the groupoid of nonempty finite sets and bijections
+under cartesian product. Every permutation is a gate, so $\Cl(\mathrm{pt})=0$. The group completion
+of the monoid of isomorphism classes is
+\[
+  \pi_0\mathbb{K}_0\;=\;\Q^\times_{>0}\;\cong\;\bigoplus_{p\text{ prime}}\Z ,
+\]
+which is the conjectured value of $\Cl(\Z)$ (Conjecture~\ref{conj:1d}). This is the nonlinear
+analog of $K_1(\mathcal{C}_1(R))\cong K_0(R)$, and suggests:
+
+\begin{conjecture}[Classical Pedersen--Weibel delooping]\label{conj:PW}
+  \leavevmode
+  \begin{enumerate}[label=(\roman*)]
+    \item $\Cl^{\mathrm{ub}}(\Z^d)\cong\pi_1\mathbb{K}_d$. In other words, stably and with
+      unbounded ancillas, the circuits are exactly the automorphisms that vanish in
+      $\pi_1$, as in the linear case (Proposition~\ref{prop:linear-K}).
+    \item The spectra $\mathbb{K}_d$ form a nonconnective delooping,
+      $\mathbb{K}_d\simeq\Omega\mathbb{K}_{d+1}$ (at least on $\pi_i$ for $i\ge0$), so that
+      \[
+        \Cl^{\mathrm{ub}}(\Z^d)\;\cong\;\pi_{1-d}\,\mathbb{K}_0^{-\infty},
+      \]
+      where $\mathbb{K}_0^{-\infty}$ is the nonconnective spectrum so obtained.
+  \end{enumerate}
+\end{conjecture}
+
+Part~(ii) for $d=1$ is Conjecture~\ref{conj:1d} in the unbounded setting. For $d\ge2$ it asks
+whether $\Cl^{\mathrm{ub}}(\Z^d)$ is a ``negative $K$-group'' of the symmetric monoidal
+category of finite sets under $\times$. Theorem~\ref{thm:swindle} shows that the classes of
+shifts vanish in these groups, as they must if the half-space categories are flasque. The
+natural proof strategy is to copy Pedersen--Weibel: show that RCA supported on a half-space form
+a flasque category, using the swindle, and use the resulting fibration of
+``germs at infinity'' to relate $\mathcal{R}_{d+1}^{\mathrm{ub}}$ to $\mathcal{R}_d^{\mathrm{ub}}$.
+The main obstacle is that the Pedersen--Weibel quotient construction uses kernels, cokernels and
+idempotent completion in additive categories, which have no direct analog for sets under
+$\times$.
+
+More generally, following Carlsson--Pedersen \cite{CarlssonPedersen}, one can define
+$\mathcal{R}^{\mathrm{ub}}_\Lambda$ for any bounded-geometry metric space $\Lambda$, and ask whether
+$\Lambda\mapsto K(\mathcal{R}^{\mathrm{ub}}_\Lambda)$ is a coarse homology theory with coefficients
+in $\mathbb{K}_0^{-\infty}$, so that $\Cl^{\mathrm{ub}}(\Lambda)$ would be computed by coarse
+homology of $\Lambda$.
+
+\subsection{The bounded setting}
+
+The classification of Problem~\ref{prob:main} uses uniformly bounded local structures. In the
+linear case this corresponds to the non-full subcategory $\mathcal{C}_d^{b}(R)\subset\mathcal{C}_d(R)$
+of objects with $\sup_x\operatorname{rank}M_x<\infty$. Here half-spaces are no longer flasque, the
+Pedersen--Weibel computation does not apply, and by Proposition~\ref{prop:shift-nontrivial} the
+group $K_1(\mathcal{C}^b_d(R))$ is nonzero for all $d\ge1$, detecting at least shifts. Unlike in
+$\mathcal{C}_d(R)$, linear layers $\bigoplus_jg_j$ need not have trivial class in
+$K_1(\mathcal{C}^b_d(R))$, since the argument above used flasqueness. The group relevant to the
+bounded linear classification is therefore the quotient of $K_1(\mathcal{C}^b_d(R))$ by the classes
+of layers. The natural
+expectation is that bounded controlled $K$-theory is related to uniform invariants of $\Z^d$, such as
+the uniformly finite homology of Block and Weinberger \cite{BlockWeinberger}, rather than to
+negative $K$-theory of $R$. Computing $K_1(\mathcal{C}^b_d(R))$, and comparing the forgetful maps
+\[
+  K_1(\mathcal{C}^b_d(R))\;\longrightarrow\;\Cl(\Z^d)\;\longrightarrow\;\Cl^{\mathrm{ub}}(\Z^d),
+\]
+is a concrete first step towards Problem~\ref{prob:main}.
+
+%======================================================================
 \section{Open questions}
 %======================================================================
 
@@ -500,6 +686,10 @@ flow.
     coarse geometry? Is there a relation between $\Cl(\Z^{d})$ and $\Cl(\Z^{d+1})$ (an
     $\Omega$-spectrum structure), as has been suggested in the quantum setting (cf.\
     \cite{FHH})? What are the classical analogs of the boundary maps used there?
+  \item \textbf{$K$-theory.} Prove Conjecture~\ref{conj:PW}, or compute $\Cl^{\mathrm{ub}}(\Z^d)$
+    for $d\ge2$ directly. Compute $K_1(\mathcal{C}^b_d(R))$ for the bounded Pedersen--Weibel
+    category and its quotient by the classes of linear layers, and determine its image in
+    $\Cl(\Z^d)$.
 \end{enumerate}
 
 %======================================================================
@@ -509,6 +699,37 @@ flow.
 P.~Arrighi, V.~Nesme, and R.~Werner,
 \emph{Unitarity plus causality implies localizability},
 J.\ Comput.\ System Sci.\ \textbf{77} (2011), 372--378.
+
+\bibitem{Bass}
+H.~Bass,
+\emph{Algebraic $K$-theory},
+W.~A.~Benjamin, New York, 1968.
+
+\bibitem{BlockWeinberger}
+J.~Block and S.~Weinberger,
+\emph{Aperiodic tilings, positive scalar curvature and amenability of spaces},
+J.\ Amer.\ Math.\ Soc.\ \textbf{5} (1992), 907--918.
+
+\bibitem{CarlssonPedersen}
+G.~Carlsson and E.~K.~Pedersen,
+\emph{Controlled algebra and the Novikov conjectures for $K$- and $L$-theory},
+Topology \textbf{34} (1995), 731--758.
+
+\bibitem{KST}
+M.~Kerz, F.~Strunk, and G.~Tamme,
+\emph{Algebraic $K$-theory and descent for blow-ups},
+Invent.\ Math.\ \textbf{211} (2018), 523--577.
+
+\bibitem{Pedersen84}
+E.~K.~Pedersen,
+\emph{On the $K_{-i}$-functors},
+J.\ Algebra \textbf{90} (1984), 461--475.
+
+\bibitem{PedersenWeibel}
+E.~K.~Pedersen and C.~A.~Weibel,
+\emph{A nonconnective delooping of algebraic $K$-theory},
+in: Algebraic and Geometric Topology (New Brunswick, 1983),
+Lecture Notes in Math.\ \textbf{1126}, Springer, 1985, 166--181.
 
 \bibitem{BLR}
 M.~Boyle, D.~Lind, and D.~Rudolph,
