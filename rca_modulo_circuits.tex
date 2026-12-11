@@ -42,11 +42,13 @@
   dimensions every QCA is a circuit up to shifts; in three dimensions nontrivial QCA exist. This
   note sets up the analogous problem for \emph{reversible classical} cellular automata (RCA),
   where gates are permutations of the configurations of finite blocks. We work throughout
-  without translation invariance, on a general metric space of bounded geometry, with local
-  state spaces of arbitrary finite size that may vary from site to site, and we identify
-  automata under stabilization by ancillas of arbitrary, spatially varying, finite size. We
-  establish the basic structural facts (circuits form a normal subgroup; the stable classes form
-  an abelian group), discuss the one-dimensional case, and end with a list of open questions.
+  without translation invariance, on a general metric space of bounded geometry. Local state
+  spaces have arbitrary finite size, varying from site to site but uniformly bounded, and we
+  identify automata under stabilization by ancillas of the same kind. We establish the basic
+  structural facts (circuits form a normal subgroup; the stable classes form an abelian group)
+  and discuss the one-dimensional case. We show that the uniform bound is essential: without it,
+  an Eilenberg swindle makes every shift trivial in dimension $d\ge2$. We end with a list of open
+  questions.
 \end{abstract}
 
 \tableofcontents
@@ -85,10 +87,11 @@ setting \cite{FreedmanHastings,FHH}:
   \item \textbf{No translation invariance.} Automata and circuits are arbitrary subject to
     uniform locality bounds; the underlying space need not be a lattice.
   \item \textbf{Arbitrary local state spaces.} Each site carries a finite alphabet whose size
-    may vary from site to site.
+    may vary from site to site, subject to a uniform bound.
   \item \textbf{Stabilization by arbitrary ancillas.} Two automata are identified if they
     differ by a circuit after each is tensored with the identity on ancillas of arbitrary finite
-    size, which may also vary from site to site.
+    size, which may also vary from site to site, again subject to a uniform bound. The bound is
+    essential (Section~\ref{sec:swindle}).
 \end{itemize}
 
 %======================================================================
@@ -101,8 +104,13 @@ Let $(\Lambda,\dist)$ be a countable metric space of \emph{bounded geometry}: fo
 is a bound $N(r)<\infty$ on the number of points in any ball of radius $r$. The main example is
 $\Lambda=\Z^d$ (or a subset of it, such as a half-space or a slab). To each site
 $x\in\Lambda$ we attach a finite nonempty set $A_x$ (the \emph{local alphabet}). We call the
-assignment $A=(A_x)_{x\in\Lambda}$ a \emph{local structure} on $\Lambda$. No uniform bound on
-$|A_x|$ is imposed (see Remark~\ref{rem:bounded}). The \emph{configuration space} is
+assignment $A=(A_x)_{x\in\Lambda}$ a \emph{local structure} on $\Lambda$ if it is uniformly
+bounded,
+\[
+  \sup_{x\in\Lambda}|A_x|<\infty ,
+\]
+and the sizes $|A_x|$ are otherwise arbitrary. The uniform bound cannot be dropped without
+changing the problem (Section~\ref{sec:swindle}). The \emph{configuration space} is
 \[
   \Omega(A) = \prod_{x\in\Lambda} A_x ,
 \]
@@ -203,7 +211,7 @@ Note that the depth bound does not depend on the sizes $|A_x|$.
 \end{proof}
 
 %======================================================================
-\section{Stable equivalence and the classification group}
+\section{Stable equivalence and the classification group}\label{sec:equiv}
 %======================================================================
 
 For $\alpha\in\RCA(\Lambda,A)$ and a local structure $B$ (the \emph{ancilla}), write
@@ -212,8 +220,8 @@ factor and trivially on the second.
 
 \begin{definition}[Stable circuit equivalence]\label{def:equiv}
   Let $\alpha\in\RCA(\Lambda,A)$ and $\beta\in\RCA(\Lambda,A')$. We say $\alpha\sim\beta$ if
-  there exist local structures $B,B'$ on $\Lambda$ (of arbitrary finite sizes, varying with $x$)
-  with
+  there exist local structures $B,B'$ on $\Lambda$ (of arbitrary finite sizes, varying with $x$,
+  but uniformly bounded) with
   \[
     |A_x|\,|B_x| = |A'_x|\,|B'_x| \qquad\text{for all } x\in\Lambda,
   \]
@@ -241,11 +249,10 @@ preserves the relation, and it follows that $\sim$ is an equivalence relation.
   the absence of translation invariance automatically produces site-dependent alphabets.
 \end{remark}
 
-\begin{remark}[Bounded versus unbounded alphabets]\label{rem:bounded}
-  One may additionally require $\sup_x|A_x|<\infty$ for all local structures (system and
-  ancilla). All constructions in this note work in either setting; we do not know whether the
-  resulting classification groups differ. In the quantum setting the analogous question is also
-  natural.
+\begin{remark}[Why the bound]\label{rem:bounded}
+  The uniform bound on ancillas is not a technicality. If ancillas of unbounded size are allowed,
+  then in dimension $d\ge2$ every shift becomes stably a circuit (Theorem~\ref{thm:swindle}),
+  whereas with the bound shifts are nontrivial (Proposition~\ref{prop:shift-nontrivial}).
 \end{remark}
 
 \begin{proposition}\label{prop:group}
@@ -289,12 +296,12 @@ We can now state the problem.
 \end{problem}
 
 Concretely, Problem~\ref{prob:main} asks for a complete answer to: \emph{given an RCA $\alpha$ on
-$\Z^d$ with arbitrary local alphabets, when does there exist an ancilla $B$, with arbitrary
-site-dependent finite alphabets, such that $\alpha\otimes\id_B$ is a finite-depth circuit of
+$\Z^d$ with uniformly bounded local alphabets, when does there exist an ancilla $B$, with
+uniformly bounded site-dependent finite alphabets, such that $\alpha\otimes\id_B$ is a finite-depth circuit of
 permutation gates?}
 
 %======================================================================
-\section{One dimension}
+\section{One dimension}\label{sec:1d}
 %======================================================================
 
 Let $\Lambda=\Z$. For a local structure $A$, the \emph{shift} $\sigma_A:\Omega(A)\to\Omega(A')$,
@@ -342,6 +349,139 @@ for $\ind$.
 \end{remark}
 
 %======================================================================
+\section{Why the alphabets must be bounded: shifts and the swindle}\label{sec:swindle}
+%======================================================================
+
+In this section we explain why Definition~\ref{def:equiv} requires the ancillas to be
+\emph{uniformly bounded}. Dropping that requirement makes every shift trivial in dimension
+$d\ge2$, by an Eilenberg-swindle argument that pushes information off to infinity in a direction
+transverse to the shift.
+
+\subsection{Shifts and partial shifts}
+
+Let $\Lambda=\Z^d$, let $E$ be a finite set with $|E|=n\ge2$, and let $F$ be any local structure.
+On $E\times F$ (with $E$ regarded as a constant local structure) define, for $v\in\Z^d$, the
+\emph{partial shift}
+\[
+  \sigma_v:\Omega(E\times F)\to\Omega(E\times F),\qquad
+  \sigma_v(c,f)_x=(c_{x-v},\,f_x).
+\]
+It is an RCA of spread $|v|$. Since $\sigma_v\sigma_w=\sigma_{v+w}$, in $\Cl(\Z^d)$ we have
+$[\sigma_v]=\sum_i v_i[\sigma_{e_i}]$, so it suffices to consider unit shifts along coordinate
+directions. The shift of a constant local structure $E$ is the case where $F$ is trivial.
+
+\subsection{Unbounded ancillas trivialize shifts}
+
+Let $\Cl^{\mathrm{ub}}(\Z^d)$ denote the group obtained as in Proposition~\ref{prop:group}, but
+allowing local structures (system and ancilla) of arbitrary finite size with no uniform bound.
+The proofs of Section~\ref{sec:equiv} go through verbatim, because the depth bound in
+Lemma~\ref{lem:commuting} does not depend on the sizes of the alphabets.
+
+\begin{lemma}[Conveyor belt]\label{lem:conveyor}
+  Let $K$ be any finite set, and consider two copies (``tapes'') of $K$ on each site of a line
+  $\Z$, with configurations $(a,b)\in K^{\Z}\times K^{\Z}$. Then the map
+  $\tau(a,b)_t=(a_{t-1},b_{t+1})$, which shifts the first tape right and the second left, is a
+  circuit of depth at most $3$ and range $1$, independent of $K$. The same holds if the two tapes
+  sit on two parallel lines $\Z\times\{0\}$ and $\Z\times\{1\}$ in $\Z^2$, with range $2$.
+\end{lemma}
+
+\begin{proof}
+  For each $t$ let $g_t$ swap $a_t$ with $b_{t+1}$. The $g_t$ act on pairwise disjoint tape
+  slots, so they commute, and by Lemma~\ref{lem:commuting} (colour $t$ by parity) their product
+  $G$ is a circuit of depth $2$. After $G$ we have $a'_t=b_{t+1}$ and $b'_t=a_{t-1}$. Applying the
+  on-site swap $\Sigma_t:(a'_t,b'_t)\mapsto(b'_t,a'_t)$ gives $(a_{t-1},b_{t+1})$, so
+  $\tau=\Sigma G$. For two parallel lines the same gates act on sites at distance at most $2$.
+\end{proof}
+
+\begin{theorem}[Swindle]\label{thm:swindle}
+  Let $d\ge2$. Every partial shift $\sigma_v$ on $\Z^d$ is trivial in $\Cl^{\mathrm{ub}}(\Z^d)$.
+  Explicitly, for $\sigma=\sigma_{e_1}$ there is an ancilla $B$ with
+  $|B_x|=n^{a(x_2)}$, where $a(u)=u$ for $u\ge0$ and $a(u)=-u-1$ for $u<0$, such that
+  $\sigma\otimes\id_B$ is a circuit of depth at most $6$ and range $2$.
+\end{theorem}
+
+\begin{proof}
+  By the remark above it suffices to treat $\sigma=\sigma_{e_1}$, and the factor $F$ plays no
+  role, so we drop it. Write $x=(t,u,w)$ with $t=x_1$, $u=x_2$ and $w\in\Z^{d-2}$. For fixed
+  $(u,w)$ the sites $\{(t,u,w):t\in\Z\}$ form a \emph{row}; we suppress $w$, as all operations below
+  act on each $w$-slice separately and identically.
+
+  Take $B_x=E^{a(u)}$, so that row $u$ carries one system tape (alphabet $E$) and $a(u)$ ancilla
+  tapes (alphabet $E$ each). On row $u$ let
+  \begin{itemize}
+    \item $S^{(u)}$ be the right shift (in $t$) of the system tape,
+    \item $R^{(u)}$ be the right shift of all $a(u)+1$ tapes of row $u$, regarded as one tape
+      with alphabet $E^{a(u)+1}$,
+    \item $L^{(u)}$ be the left shift of the $a(u)$ ancilla tapes of row $u$, regarded as one tape
+      with alphabet $E^{a(u)}$ (the identity if $a(u)=0$).
+  \end{itemize}
+  All of these maps are translations of tapes, so they pairwise commute, and each tape is moved by
+  at most two of them. Since $R^{(u)}$ moves the ancilla tapes right and $L^{(u)}$ moves them back,
+  \[
+    S^{(u)}=R^{(u)}L^{(u)},\qquad\text{hence}\qquad
+    \sigma\otimes\id_B=\prod_{u\in\Z}S^{(u)}=\prod_{u\in\Z}R^{(u)}L^{(u)}.
+  \]
+  Now regroup the factors. The function $a$ satisfies $a(u+1)=a(u)+1$ for $u\ge0$ and
+  $a(u-1)=a(u)+1$ for $u<0$, and $a(0)=a(-1)=0$. Define
+  \[
+    P_u=\begin{cases} R^{(u)}L^{(u+1)}, & u\ge0,\\ R^{(u)}L^{(u-1)}, & u<0.\end{cases}
+  \]
+  Every $R^{(u)}$ appears in exactly one $P_u$. Every nontrivial $L^{(u')}$ also appears in
+  exactly one: $L^{(u')}$ with $u'\ge1$ in $P_{u'-1}$, and $L^{(u')}$ with $u'\le-2$ in
+  $P_{u'+1}$, while $L^{(0)}$ and $L^{(-1)}$ are identities. By commutativity,
+  \[
+    \sigma\otimes\id_B=\prod_{u\in\Z}P_u .
+  \]
+  In each $P_u$ the two factors shift tapes with the same alphabet $K=E^{a(u)+1}$ in opposite
+  directions, on adjacent rows ($u$ and $u+1$, or $u$ and $u-1$). By Lemma~\ref{lem:conveyor}, $P_u$
+  is a circuit of depth at most $3$ and range $2$, supported on those two rows. The pairs of rows
+  used by $P_u$ for $u\in\{0,2,4,\dots\}\cup\{-1,-3,\dots\}$ are pairwise disjoint, namely
+  $\{0,1\},\{2,3\},\dots$ and $\{-2,-1\},\{-4,-3\},\dots$, so the product of these $P_u$ is a
+  circuit of depth $3$; likewise for the remaining $u$. Hence $\sigma\otimes\id_B$ is a circuit of
+  depth at most $6$ and range $2$.
+\end{proof}
+
+\begin{remark}
+  The argument uses $d\ge2$ only to have a direction ($u=x_2$) transverse to the shift along which
+  information can be pushed to infinity, and it needs ancilla alphabets growing like
+  $n^{|x_2|}$. Neither ingredient is available in one dimension. There the GNVW index across a
+  cut is computed from finitely many sites near the cut, every circuit has index $1$ at every
+  cut, and idle ancillas do not change it. So the one-dimensional shift is nontrivial even in
+  $\Cl^{\mathrm{ub}}(\Z)$.
+\end{remark}
+
+\subsection{Bounded alphabets: shifts are nontrivial}
+
+With the uniform bound of Definition~\ref{def:equiv}, the swindle is impossible.
+
+\begin{proposition}\label{prop:shift-nontrivial}
+  Let $d\ge1$ and $n=|E|\ge2$. Then $[\sigma_{e_1}]\neq0$ in $\Cl(\Z^d)$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+  For $d=1$ this follows from the GNVW index (Section~\ref{sec:1d}). For $d\ge2$ suppose
+  $\sigma\otimes\id_B=C$ with $C$ a circuit of depth $D$ and range $R$, and with all alphabets
+  bounded by $M$. Consider the slab
+  $S_L=\{x\in\Z^d:0\le x_2<L,\ |x_j|\le L \text{ for } 3\le j\le d\}$
+  (unbounded only in the $x_1$-direction), viewed as a one-dimensional chain whose sites are its
+  cross-sections. The restriction $\sigma_S$ of $\sigma\otimes\id_B$ to $S_L$ is a 1D automaton of
+  GNVW index $n^{|\text{cross-section}|}$. Let $C_S$ be the circuit consisting of those gates of
+  $C$ that lie entirely in $S_L$; it is a 1D circuit, of index $1$. Then
+  $\beta=\sigma_S^{-1}C_S$ is a 1D automaton that acts as the identity on sites at distance more
+  than $w=O(DR)$ from the boundary of the cross-section. It leaves the remaining sites unchanged,
+  and on the boundary layer it acts depending only on that layer and its neighborhood, so it is
+  a 1D automaton on a slightly thicker boundary layer, tensored with the identity elsewhere.
+  Its index is therefore that of the boundary-layer automaton. Since the boundary layer has $O(w L^{d-2})$ sites per
+  cross-section, $|\log\ind\beta|=O(wL^{d-2}\log M)$. On the other hand
+  $\log\ind\beta=-|\text{cross-section}|\log n$, which is of order $L^{d-1}\log n$. This is a
+  contradiction for large $L$.
+\end{proof}
+
+The proof shows where the uniform bound enters. In the swindle of Theorem~\ref{thm:swindle}, the
+ancillas near the boundary of the slab have size about $n^{L}$, exactly enough to absorb the bulk
+flow.
+
+%======================================================================
 \section{Open questions}
 %======================================================================
 
@@ -353,9 +493,9 @@ for $\ind$.
   \item \textbf{Three and more dimensions.} Is there an RCA on $\Z^d$, $d\ge3$, that is not
     stably a circuit composed with shifts?
   \item \textbf{Role of the ancillas.} Is stabilization necessary, i.e.\ are there RCA that are
-    not circuits but become circuits after tensoring with the identity on an ancilla? Do the
-    answers change if alphabets are required to be uniformly bounded
-    (Remark~\ref{rem:bounded})?
+    not circuits but become circuits after tensoring with the identity on an ancilla? What is
+    the group $\Cl^{\mathrm{ub}}(\Z^d)$ of Section~\ref{sec:swindle}, defined without the uniform
+    bound? Is it trivial for $d\ge2$?
   \item \textbf{Functoriality and geometry.} Is $\Lambda\mapsto\Cl(\Lambda)$ an invariant of
     coarse geometry? Is there a relation between $\Cl(\Z^{d})$ and $\Cl(\Z^{d+1})$ (an
     $\Omega$-spectrum structure), as has been suggested in the quantum setting (cf.\
