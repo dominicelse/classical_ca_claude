@@ -1,0 +1,609 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\RCA}{\mathsf{RCA}}
+\newcommand{\QCA}{\mathsf{QCA}}
+\newcommand{\Circ}{\mathsf{Circ}}
+\newcommand{\Cl}{\mathcal{C}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{Classifying reversible classical cellular automata modulo circuits:\\ formulation of the problem}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  Quantum cellular automata (QCA) are classified ``modulo finite-depth circuits'': two QCA are
+  identified if they differ by a finite-depth quantum circuit, possibly after adding ancillary
+  degrees of freedom. In one dimension the answer is the Gross--Nesme--Vogts--Werner index; in two
+  dimensions every QCA is a circuit up to shifts; in three dimensions nontrivial QCA exist. This
+  note sets up the analogous problem for \emph{reversible classical} cellular automata (RCA),
+  where gates are permutations of the configurations of finite blocks. We give precise
+  definitions in both the translation-invariant and the non-translation-invariant settings,
+  establish the basic structural facts (circuits form a normal subgroup; the quotient is,
+  stably, an abelian group), explain the comparison map to the quantum classification, and
+  record invariants and examples that show where the classical problem differs from the quantum
+  one: periodic-point (sign) invariants, ancilla conventions, the lack of commutant-based
+  boundary constructions, and a complete answer for linear automata over a field via $K_1$. We
+  end with a list of concrete open questions.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Motivation}
+%======================================================================
+
+A reversible cellular automaton is a bijective map on configurations of a lattice that moves
+information by at most a bounded distance. The simplest examples are \emph{finite-depth
+circuits}: compositions of a bounded number of layers, each a product of permutations
+(``gates'') acting on disjoint bounded blocks. Circuits are ``locally generated'': they can be
+built up gate by gate, and they can be truncated to any region. The basic question is:
+\begin{quote}
+  \emph{Which reversible cellular automata are not circuits, and how many ``genuinely
+  different'' ones are there?}
+\end{quote}
+The canonical non-circuit is the shift $\sigma$ on $A^{\Z}$: it moves information across every
+cut, whereas a circuit restricted to a half-line can be ``undone'' near the cut. Making this
+precise, and classifying everything else, is the content of the problem below.
+
+The quantum version of this problem has been studied extensively
+\cite{SchumacherWerner,ANW,GNVW,FreedmanHastings,FHH,HFH,HaahClifford}. In one dimension,
+QCA modulo circuits are classified by the GNVW index, a positive rational number that measures
+the net flow of quantum information across a cut \cite{GNVW}. In two dimensions every QCA is a
+circuit composed with a shift \cite{FreedmanHastings}. In three dimensions there are nontrivial
+QCA that are not circuits even up to shifts \cite{HFH,HaahClifford}. The classical
+problem has a long history of its own in symbolic dynamics and the theory of cellular automata
+\cite{Hedlund,AmorosoPatt,Kari90,Kari94,Kari96,DurandLose,ToffoliMargolus,BLR}, but, as far as
+we are aware, it has not been posed in this ``modulo circuits'' form. The classical problem is
+not a special case of the quantum one: classical circuits form a much smaller class than quantum
+circuits, so a priori there could be more classical classes, and classical automata cannot
+produce entanglement, so many quantum constructions are unavailable. The goal of this note is to
+state the problem precisely.
+
+%======================================================================
+\section{Setting}
+%======================================================================
+
+\subsection{Lattices and configurations}
+
+Let $(\Lambda,\dist)$ be a countable metric space of \emph{bounded geometry}: for every $r$ there
+is a bound $N(r)<\infty$ on the number of points in any ball of radius $r$. The main examples are
+$\Lambda=\Z^d$ and subsets of $\Z^d$ (half-spaces, slabs, finite tori $(\Z/L)^d$). To each site
+$x\in\Lambda$ we attach a finite nonempty set $A_x$ (the \emph{local alphabet}), with
+$\sup_x |A_x| < \infty$. The \emph{configuration space} is
+\[
+  \Omega = \Omega(\Lambda,A) = \prod_{x\in\Lambda} A_x ,
+\]
+with the product topology (compact and metrizable). For $X\subseteq\Lambda$ write $s|_X$ for the
+restriction of $s\in\Omega$ and $N_r(X)=\{y:\dist(y,X)\le r\}$.
+
+\subsection{Reversible cellular automata}
+
+\begin{definition}[RCA]\label{def:rca}
+  A map $\alpha:\Omega\to\Omega$ has \emph{radius at most $r$} if for every $x\in\Lambda$ the value
+  $\alpha(s)_x$ depends only on $s|_{N_r(x)}$. A \emph{reversible cellular automaton} on
+  $(\Lambda,A)$ is a bijection $\alpha:\Omega\to\Omega$ such that both $\alpha$ and
+  $\alpha^{-1}$ have finite radius. The radius (or \emph{spread}) of $\alpha$ is the smallest $r$
+  such that both $\alpha$ and $\alpha^{-1}$ have radius at most $r$. The RCA on $(\Lambda,A)$ form
+  a group $\RCA(\Lambda,A)$ under composition (radii add).
+\end{definition}
+
+More generally one can allow $\alpha$ to map $\Omega(\Lambda,A)$ to $\Omega(\Lambda,A')$ for a
+different assignment of alphabets; we will need this only implicitly, through ancillas and
+relabelings.
+
+\begin{remark}[Algebraic formulation]\label{rem:algebraic}
+  Let $\mathcal{A}_X$ be the algebra of complex functions on $\Omega$ that depend only on
+  $s|_X$, for finite $X$, and $\mathcal{A}$ the norm closure of their union, i.e.\
+  $\mathcal{A}=C(\Omega)$. An RCA $\alpha$ induces the $*$-automorphism
+  $\alpha^*f=f\circ\alpha$ of $\mathcal{A}$ with $\alpha^*(\mathcal{A}_X)\subseteq
+  \mathcal{A}_{N_r(X)}$ and likewise for $(\alpha^{-1})^*$. Conversely, by Gelfand duality every
+  $*$-automorphism of $\mathcal{A}$ with this locality property comes from a unique RCA. Thus an
+  RCA is \emph{exactly} a locality-preserving automorphism of the \emph{commutative} quasi-local
+  algebra, while a QCA is a locality-preserving automorphism of the noncommutative quasi-local
+  algebra $\bigotimes_x M_{|A_x|}(\mathbb{C})$ \cite{SchumacherWerner}. How RCA sit inside QCA
+  is described in Section~\ref{sec:quantum}.
+\end{remark}
+
+\subsection{Translation invariance}
+
+For $\Lambda=\Z^d$ with constant alphabet $A_x=A$, translations act on $\Omega=A^{\Z^d}$. An
+RCA is \emph{translation-invariant} (TI) if it commutes with all translations; the TI RCA form a
+subgroup $\RCA^{TI}_d(A)$, which in symbolic dynamics is the automorphism group
+$\mathrm{Aut}(A^{\Z^d},\sigma)$ of the full shift. By the Curtis--Hedlund--Lyndon theorem
+\cite{Hedlund}, the TI maps of finite radius are exactly the continuous shift-commuting maps,
+and a bijective one automatically has a continuous, hence finite-radius, inverse. (In the
+non-TI setting the uniform bound on the radius of $\alpha^{-1}$ in Definition~\ref{def:rca} is
+an actual assumption.) We also allow TI with respect to a finite-index sublattice
+$\Gamma\subseteq\Z^d$; by \emph{coarse-graining} (grouping each fundamental domain of $\Gamma$
+into a single site with alphabet $A^{[\Z^d:\Gamma]}$) this is the same as TI on a relabeled
+lattice, and we always regard an automaton and its coarse-grainings as the same object.
+
+\begin{remark}
+  For $d=1$ it is decidable whether a TI cellular automaton (given by a local rule) is
+  reversible \cite{AmorosoPatt}; for $d\ge 2$ it is undecidable \cite{Kari90,Kari94}, and there
+  is no computable bound on the radius of the inverse in terms of the radius of $\alpha$. This
+  already suggests that any invariant of RCA in $d\ge 2$ must be handled with care if one wants
+  it to be computable from a local rule.
+\end{remark}
+
+%======================================================================
+\section{Circuits}
+%======================================================================
+
+\begin{definition}[Gates, layers, circuits]
+  A \emph{gate} with support $S\subseteq\Lambda$ (finite) is a bijection of $\Omega$ of the form
+  $g\times\id_{\Lambda\setminus S}$, where $g$ is an arbitrary permutation of the finite set
+  $\prod_{x\in S}A_x$. A \emph{layer} of range $R$ is a (possibly infinite) family of gates whose
+  supports are pairwise disjoint and of diameter at most $R$; it acts on $\Omega$ by the product
+  of its gates, which is well-defined because the supports are disjoint. A \emph{circuit of depth
+  $D$ and range $R$} is a composition of $D$ layers of range $R$. In the TI setting, a
+  \emph{TI circuit} is a circuit each of whose layers is invariant under some finite-index
+  sublattice $\Gamma$.
+\end{definition}
+
+Every circuit is an RCA of radius at most $DR$. We write $\Circ(\Lambda,A)$ and
+$\Circ^{TI}_d(A)$ for the sets of circuits.
+
+\begin{remark}[Classical gate sets]
+  We allow a gate to be \emph{any} permutation of its block. This is the natural classical
+  analog of allowing arbitrary unitaries on bounded blocks. Restricting the gate set (e.g.\ to
+  gates on at most $k$ sites, or to a fixed universal set such as Toffoli gates) changes the
+  problem in an interesting way, because of parity: on $n$ bits, gates acting on fewer than $n$
+  bits generate only even permutations. This parity phenomenon resurfaces in
+  Section~\ref{sec:sign}.
+\end{remark}
+
+\begin{lemma}[Commuting local gates]\label{lem:commuting}
+  Let $\{h_j\}$ be a family of bijections of $\Omega$ such that each $h_j$ is a gate whose
+  support $S_j$ has diameter at most $R'$, each point of $\Lambda$ lies within distance $R'$ of
+  at most $M$ of the $S_j$, and the $h_j$ pairwise commute. Then $\prod_j h_j$ is well defined and
+  is a circuit of depth bounded in terms of $R'$, $M$ and the geometry of $\Lambda$.
+\end{lemma}
+
+\begin{proof}[Sketch]
+  Since each site is acted on by finitely many $h_j$ and they commute, the product is well
+  defined. The graph whose vertices are the $j$'s, with an edge when $S_j\cap S_k\neq\emptyset$,
+  has bounded degree, hence admits a proper colouring with finitely many colours. The gates of
+  one colour have disjoint supports and form a layer; the product of the layers (in any order)
+  equals $\prod_j h_j$ by commutativity.
+\end{proof}
+
+\begin{proposition}\label{prop:normal}
+  $\Circ(\Lambda,A)$ is a normal subgroup of $\RCA(\Lambda,A)$, and $\Circ^{TI}_d(A)$ is a normal
+  subgroup of $\RCA^{TI}_d(A)$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+  Composition and inversion (reverse the layers, invert each gate) preserve circuits. For
+  normality, let $\alpha$ have radius $r$ and let $g$ be a gate on $S$. Then $\alpha g\alpha^{-1}$
+  changes only sites in $N_r(S)$, and the new values depend only on $s|_{N_{2r}(S)}$; hence it is a
+  gate on $N_{2r}(S)$. Conjugating a layer by $\alpha$ yields commuting gates of bounded range and
+  bounded overlap, which form a circuit by Lemma~\ref{lem:commuting}. In the TI case all of this
+  is equivariant under the relevant sublattice.
+\end{proof}
+
+%======================================================================
+\section{Stable equivalence and the classification groups}
+%======================================================================
+
+As in the quantum case, one should allow ancillary degrees of freedom on which the automaton acts
+trivially. Given alphabets $A$ and $B$ on $\Lambda$, write $A\times B$ for the alphabet
+$x\mapsto A_x\times B_x$, and for $\alpha\in\RCA(\Lambda,A)$ write
+$\alpha\otimes\id_B\in\RCA(\Lambda,A\times B)$.
+
+\begin{definition}[Stable circuit equivalence]\label{def:equiv}
+  Let $\alpha\in\RCA(\Lambda,A)$ and $\beta\in\RCA(\Lambda,A')$. We say $\alpha\sim\beta$ if there
+  exist ancilla alphabets $B,B'$ with $|A_x||B_x|=|A'_x||B'_x|$ for all $x$, an on-site
+  identification $\phi:\Omega(A\times B)\to\Omega(A'\times B')$ (a product of bijections
+  $A_x\times B_x\to A'_x\times B'_x$), and a circuit $C$, such that
+  \[
+    \phi\circ(\alpha\otimes\id_B)\circ\phi^{-1} \;=\; C\circ(\beta\otimes\id_{B'}).
+  \]
+  In the TI setting on $\Z^d$ we require the alphabets $B,B'$ to be constant, $C$ to be a TI
+  circuit, and we allow coarse-graining.
+\end{definition}
+
+Since on-site bijections are depth-one circuits and circuits are normal
+(Proposition~\ref{prop:normal}), the choice of $\phi$ is immaterial, and $\sim$ is an
+equivalence relation.
+
+\begin{proposition}\label{prop:group}
+  The set of equivalence classes
+  \[
+    \Cl(\Lambda) \;=\; \Big(\coprod_{A}\RCA(\Lambda,A)\Big)\Big/\!\sim
+    \qquad\text{(resp. } \Cl^{TI}_d \text{ in the TI setting)}
+  \]
+  is an abelian group under stacking, $[\alpha]+[\beta]=[\alpha\otimes\beta]$. On automata on a
+  common alphabet this agrees with composition, $[\alpha]+[\beta]=[\alpha\circ\beta]$; the
+  identity class is the class of circuits, and $-[\alpha]=[\alpha^{-1}]$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+  The key fact is the classical analog of a result of Arrighi--Nesme--Werner \cite{ANW}:
+  \emph{$\alpha\otimes\alpha^{-1}$ is a circuit.} Indeed, let $\Sigma=\prod_x \Sigma_x$ be the
+  global swap of the two copies of $A$ (a depth-one circuit). One checks on configurations that
+  \[
+    \alpha\otimes\alpha^{-1} \;=\; \big[(\alpha\otimes\id)\,\Sigma\,(\alpha^{-1}\otimes\id)\big]\;\Sigma ,
+  \]
+  and $(\alpha\otimes\id)\Sigma(\alpha^{-1}\otimes\id)=\prod_x(\alpha\otimes\id)\Sigma_x(\alpha^{-1}\otimes\id)$
+  is a product of commuting gates of bounded range, hence a circuit by
+  Lemma~\ref{lem:commuting}. Next, $\alpha\otimes\beta=(\alpha\otimes\id)(\id\otimes\beta)$ and
+  $\id\otimes\beta=\Sigma(\beta\otimes\id)\Sigma$ (with $\Sigma$ the on-site swap), so modulo the
+  normal subgroup of circuits, $[\alpha\otimes\beta]=[(\alpha\circ\beta)\otimes\id]=[\alpha\circ\beta]$
+  when $\alpha,\beta$ share an alphabet. Commutativity follows from
+  $[\alpha\otimes\beta]=[\beta\otimes\alpha]$ (conjugation by an on-site swap), and inverses from
+  the key fact.
+\end{proof}
+
+We can now state the problem.
+
+\begin{problem}[Classification of RCA modulo circuits]\label{prob:main}
+  Compute the abelian groups $\Cl(\Z^d)$ and $\Cl^{TI}_d$ for each $d\ge 1$, together with a
+  complete set of invariants that can be evaluated on a given automaton. More generally, compute
+  $\Cl(\Lambda)$ for other bounded-geometry spaces (half-spaces, slabs, manifolds coarsely
+  discretized) and understand the functoriality of $\Lambda\mapsto\Cl(\Lambda)$.
+\end{problem}
+
+Several variants deserve to be considered alongside Problem~\ref{prob:main}, since in the
+classical world they are not obviously equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Unstable version.} No ancillas: compute $\RCA(\Lambda,A)/\Circ(\Lambda,A)$ for a
+    fixed alphabet. This is a group (by Proposition~\ref{prop:normal}) but not obviously abelian,
+    and it can see parity invariants that disappear stably (Section~\ref{sec:sign}).
+  \item \textbf{Clean ancillas.} Say $\alpha\approx\beta$ if there is an ancilla $B$ with a
+    distinguished symbol $0\in B_x$ and a circuit $C$ with
+    $C(\alpha(s),\mathbf 0)=(\beta(s),\mathbf 0)$ for all $s$, with no constraint on $C$ when the
+    ancilla is not in the state $\mathbf 0$. This is the convention of reversible computing
+    (Bennett, Toffoli), where ancillas that start and end in a fixed state make every Boolean
+    permutation implementable. Does $\approx$ coincide with $\sim$?
+  \item \textbf{Restricted gate sets.} Gates on at most $k$ sites, or from a fixed finite
+    universal set.
+  \item \textbf{Linear and affine automata.} Alphabets that are modules (e.g.\ $\F_p^n$ or
+    $(\Z/N)^n$), RCA and gates required to be linear; see Section~\ref{sec:linear}.
+  \item \textbf{Symmetric versions.} RCA and circuits required to commute with an on-site action of
+    a finite group $G$ (classical analogs of symmetry-protected QCA).
+\end{enumerate}
+
+%======================================================================
+\section{Comparison with the quantum problem}\label{sec:quantum}
+%======================================================================
+
+Let $\mathcal{H}_x=\mathbb{C}^{A_x}$ with basis $\{|a\rangle\}_{a\in A_x}$. An RCA $\alpha$
+defines a \emph{permutation QCA} $\Phi(\alpha)$: on the quasi-local algebra
+$\bigotimes_x\mathcal{B}(\mathcal{H}_x)$ it acts by conjugation by the (formal) permutation
+operator $U_\alpha|s\rangle=|\alpha(s)\rangle$. If $\alpha$ has radius $r$, then $\Phi(\alpha)$ has
+spread at most $2r$: diagonal operators supported on $X$ go to diagonal operators supported on
+$N_r(X)$, and an off-diagonal local permutation operator supported on $X$ goes to the permutation
+$\alpha\pi\alpha^{-1}$, a gate on $N_{2r}(X)$ (cf.\ the proof of Proposition~\ref{prop:normal}).
+A classical gate maps to a quantum gate (a permutation matrix), so classical circuits map to
+quantum circuits, and $\Phi$ commutes with stacking.
+
+\begin{proposition}
+  $\Phi$ induces group homomorphisms
+  \[
+    \Phi_d:\Cl(\Z^d)\longrightarrow \QCA(\Z^d)/\!\sim,
+    \qquad
+    \Phi^{TI}_d:\Cl^{TI}_d\longrightarrow \QCA^{TI}_d/\!\sim .
+  \]
+  In particular every invariant of QCA modulo quantum circuits is an invariant of RCA modulo
+  classical circuits.
+\end{proposition}
+
+The classification problem then splits naturally into:
+
+\begin{question}[Kernel]\label{q:kernel}
+  Is $\Phi_d$ (resp.\ $\Phi^{TI}_d$) injective? That is, is every RCA that is a \emph{quantum}
+  circuit (stably) also a \emph{classical} circuit (stably)? A counterexample would be an
+  RCA that can only be disentangled into local gates by passing through entangled intermediate
+  states.
+\end{question}
+
+\begin{question}[Image]\label{q:image}
+  What is the image of $\Phi_d$? Which classes of QCA contain a permutation QCA? For instance, in
+  $d=3$ the known nontrivial QCA \cite{HFH,HaahClifford} are Clifford circuits built from
+  stabilizer models, and are not obviously equivalent to permutation QCA.
+\end{question}
+
+\begin{remark}[What does not transfer]
+  Several quantum tools rely on noncommutativity and have no direct classical analog. The GNVW
+  index is computed from \emph{support algebras}, and the Freedman--Hastings and Haah analyses of
+  higher-dimensional QCA use \emph{boundary algebras}, obtained as relative commutants of the image
+  of a half-space algebra \cite{GNVW,FreedmanHastings,HFH}. In a commutative algebra every
+  commutant is everything, so these constructions must be replaced by something else (e.g.\ by
+  passing through $\Phi$, or by working with partitions of configuration space instead of
+  subalgebras). Conversely, classical automata act on \emph{periodic configurations}, a
+  structure with no direct quantum counterpart that gives rise to new invariants
+  (Section~\ref{sec:sign}).
+\end{remark}
+
+%======================================================================
+\section{Invariants and examples}
+%======================================================================
+
+\subsection{One dimension: shifts and the index}
+
+Let $\sigma_A$ denote the shift by one site on $A^{\Z}$. Composing $\Phi$ with the GNVW index
+gives a homomorphism
+\[
+  \ind:\Cl(\Z)\to\Q_{>0}^{\times},\qquad \ind(\sigma_A)=|A|^{\pm 1}
+\]
+(sign convention depending on the direction). Because $\ind(\sigma_A)\ne 1$ for $|A|\ge 2$, the
+shift is not a classical circuit, even stably. More generally, if $A=A_1\times A_2$, the
+\emph{partial shift} that shifts only the $A_1$ component has index $|A_1|^{\pm1}$. Every value
+of the form $p_1^{k_1}\cdots p_m^{k_m}$ with $k_i\in\Z$ is attained (by stacking partial shifts in
+both directions), so $\ind$ is surjective onto $\Q^\times_{>0}$.
+
+For TI automata on the full shift $A^{\Z}$ with $|A|=n$, symbolic dynamics provides the
+\emph{dimension representation} of Boyle--Lind--Rudolph \cite{BLR}, a homomorphism from
+$\mathrm{Aut}(A^{\Z},\sigma)$ to the group of positive units of $\Z[1/n]$, under which $\sigma$
+maps to $n^{\pm1}$. It is natural to expect that it agrees with $\ind\circ\Phi$; both are
+``flow of information'' invariants.
+
+On the structural side, Kari \cite{Kari96} showed that one-dimensional RCA can be represented
+by block permutations together with (partial) shifts; Durand-Lose \cite{DurandLose} extended a
+block representation to all dimensions, at the cost of simulating the automaton on an enlarged
+state set. In the language of this note, block permutations are circuits and the enlarged state
+set is an ancilla. This makes the following plausible.
+
+\begin{conjecture}[One dimension]\label{conj:1d}
+  $\ind:\Cl(\Z)\to\Q^\times_{>0}$ and $\ind:\Cl^{TI}_1\to\Q^\times_{>0}$ are isomorphisms. That is,
+  a 1D RCA is stably a classical circuit composed with partial shifts, and it is stably a classical
+  circuit if and only if its GNVW index equals $1$.
+\end{conjecture}
+
+\noindent
+Given a decomposition of the form ``circuit $\circ$ partial shifts'', the remaining step is to show
+that a product of partial shifts of total index $1$ is a classical circuit; the quantum argument
+for this uses only swaps and regroupings $A\cong A_1\times A_2$ of local alphabets, both of which
+are classical. Carrying this out carefully, including the role of ancillas in Kari's construction
+and the TI bookkeeping under coarse-graining, would settle Conjecture~\ref{conj:1d}.
+
+\subsection{Periodic configurations and parity}\label{sec:sign}
+
+Let $\alpha\in\RCA^{TI}_d(A)$. For a finite-index sublattice $\Gamma\subseteq\Z^d$, $\alpha$ maps
+$\Gamma$-periodic configurations to $\Gamma$-periodic configurations, inducing a permutation
+$\alpha_\Gamma$ of the finite set $A^{\Z^d/\Gamma}$. This gives a family of homomorphisms
+\[
+  \sgn_\Gamma:\RCA^{TI}_d(A)\to\{\pm1\},\qquad \alpha\mapsto\sgn(\alpha_\Gamma),
+\]
+and more refined invariants of the action on periodic points (such as the gyration numbers of
+\cite{BLR}).
+
+\begin{proposition}
+  Suppose $|A|$ is even. Let $C$ be a TI circuit whose layers are invariant under $\Gamma_0$ and
+  whose gate supports have fewer than $[\Z^d:\Gamma]$ sites, with $\Gamma\subseteq\Gamma_0$ and
+  each gate support injecting into $\Z^d/\Gamma$. Then $\sgn_\Gamma(C)=+1$.
+\end{proposition}
+
+\begin{proof}
+  On $A^{\Z^d/\Gamma}$ each layer of $C$ is a product of gates acting on disjoint blocks of
+  $|S|<|\Z^d/\Gamma|$ sites. Such a gate acts as $g\times\id$ on
+  $A^S\times A^{(\Z^d/\Gamma)\setminus S}$, so its sign is
+  $\sgn(g)^{|A|^{|\Z^d/\Gamma|-|S|}}=+1$ because the exponent is even.
+\end{proof}
+
+Hence, in the \emph{unstable} problem with $|A|$ even, the signs $\sgn_\Gamma$ for large
+$\Gamma$ are circuit invariants. They are not stable invariants: stacking with an identity on an
+ancilla $B$ gives $\sgn_\Gamma(\alpha\otimes\id_B)=\sgn_\Gamma(\alpha)^{|B|^{[\Z^d:\Gamma]}}$, which
+is $+1$ whenever $|B|$ is even. (For $|A|$ odd, single-site gates can already have sign $-1$, so
+there is no constraint.) This illustrates that the unstable and stable problems can differ for
+classical automata, in a way that has no quantum analog: every permutation is a unitary, and
+$\Phi$ forgets the sign. The relation between these parity phenomena, the sign--gyration
+compatibility condition of \cite{BLR}, and the unstable classification is an interesting
+question in its own right.
+
+\subsection{Linear automata over a field}\label{sec:linear}
+
+Let $A=\F^n$ for a finite field $\F$, and let $R=\F[x_1^{\pm1},\dots,x_d^{\pm1}]$. A TI
+\emph{linear} RCA on $(\F^n)^{\Z^d}$ is the same as an element $M\in GL_n(R)$: the entry $M_{ij}$
+is a Laurent polynomial recording which translates of component $j$ feed into component $i$, and
+invertibility over $R$ is exactly the condition that the inverse is again linear, TI and local.
+Since $R$ is a domain whose units are the monomials $c\,x^a$ with $c\in\F^\times$, $a\in\Z^d$,
+every linear RCA has $\det M = c\,x^{a(M)}$ for a well-defined $a(M)\in\Z^d$.
+
+\begin{proposition}\label{prop:linear}
+  Let linear TI circuits be generated by elementary matrices $e_{ij}(r)$, $r\in R$, $i\neq j$, and
+  by constant matrices $GL_n(\F)$ (on-site linear gates). Stably (i.e.\ allowing $n\to n+m$ with
+  $M\mapsto M\oplus 1_m$), a linear RCA $M$ is a linear circuit if and only if $a(M)=0$, and
+  \[
+    \text{linear TI RCA}\big/\text{linear TI circuits} \;\cong\; K_1(R)/\mathrm{im}\,K_1(\F)
+    \;\cong\; \Z^d,
+  \]
+  generated by the partial shifts of a single component in the coordinate directions.
+\end{proposition}
+
+\begin{proof}[Sketch]
+  Each $e_{ij}(c\,x^k)$ adds $c$ times component $j$ at site $y+k$ to component $i$ at site $y$,
+  for all $y$; these operations commute (they read only component $j$ and write only component
+  $i\neq j$), so by Lemma~\ref{lem:commuting} $e_{ij}(r)$ is a finite-depth TI circuit, and so is
+  every element of the elementary group $E(R)$. By the fundamental theorem of algebraic
+  $K$-theory (Bass--Heller--Swan \cite{BHS}) applied $d$ times to the regular ring $\F$,
+  $K_1(R)\cong K_1(\F)\oplus K_0(\F)^{d}\cong\F^\times\oplus\Z^d$, realized by the determinant;
+  in particular $SK_1(R)=0$, so stably $SL(R)=E(R)$. If $a(M)=0$ then
+  $M\cdot\mathrm{diag}(c^{-1},1,\dots,1)\in SL(R)=E(R)$ stably. Conversely elementary matrices have
+  determinant $1$ and constant matrices have constant determinant, so $a$ is an invariant. Finally,
+  the partial shift of component $1$ by $e_k$ is $\mathrm{diag}(x_k,1,\dots,1)$, with $a=e_k$.
+\end{proof}
+
+\begin{remark}
+  (i) For $\F$ a field one can drop ``stably'' for $n\ge3$ using Suslin's stability results
+  \cite{Suslin}, but this is not needed here. (ii) The invariant $a(M)$ is the linear shadow of
+  the index: for $d=1$ one expects $\ind(M)=|\F|^{\pm a(M)}$. (iii) The proposition classifies
+  linear automata modulo \emph{linear} circuits. Whether a linear RCA that is a (nonlinear)
+  classical circuit must be a linear circuit is a classical analog of the question, studied for
+  Clifford QCA \cite{HaahClifford}, of whether Clifford QCA that are circuits are Clifford
+  circuits.
+\end{remark}
+
+\begin{example}[Non-reduced coefficients and coarse-graining]
+  Over $\Z/4$ the ring $(\Z/4)[x^{\pm1}]$ has non-monomial units such as $u=1+2x$, so the
+  determinant no longer sees only shifts. The corresponding RCA $s_y\mapsto s_y+2s_{y+1}$ on
+  $(\Z/4)^{\Z}$ is nonetheless a classical circuit: writing $s=s^{(0)}+2s^{(1)}$ in binary, it
+  is $s^{(1)}_y\mapsto s^{(1)}_y\oplus s^{(0)}_{y+1}$ with $s^{(0)}$ unchanged, a depth-one
+  layer of commuting controlled-NOTs (after colouring). Its determinant is also not invariant
+  under coarse-graining: blocking pairs of sites, with $y'=x^2$, $u$ becomes
+  $\begin{psmallmatrix}1&2y'\\2&1\end{psmallmatrix}$, whose determinant is $1-4y'=1$. Any correct
+  invariant must be compatible with coarse-graining, which here is the norm map
+  $K_1((\Z/4)[x^{\pm1}])\to K_1((\Z/4)[y'^{\pm1}])$.
+\end{example}
+
+%======================================================================
+\section{Open questions}
+%======================================================================
+
+We collect the questions raised above, roughly in order of expected difficulty.
+
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+  \item \textbf{One dimension.} Prove Conjecture~\ref{conj:1d}, in both the TI and non-TI
+    settings. Give a purely classical (combinatorial) formula for the index of a 1D RCA in terms of
+    its local rule, and relate it to the dimension representation of \cite{BLR}.
+  \item \textbf{Two dimensions.} Is every 2D RCA stably a classical circuit composed with
+    (partial) shifts, as in the quantum result of Freedman--Hastings \cite{FreedmanHastings}?
+    Equivalently, is $\Cl(\Z^2)$ generated by shifts, and is $\Cl^{TI}_2$ given by flows in the two
+    lattice directions?
+  \item \textbf{Three and more dimensions.} Is there an RCA in some $d\ge 3$ that is not stably a
+    circuit composed with shifts? Is there one whose image under $\Phi$ is a nontrivial QCA
+    (Question~\ref{q:image})?
+  \item \textbf{Classical versus quantum circuits.} Is $\Phi_d$ injective (Question~\ref{q:kernel})?
+    In particular, if a permutation QCA is a quantum circuit, is the RCA a classical circuit,
+    stably?
+  \item \textbf{Ancilla conventions.} Do stable equivalence (Definition~\ref{def:equiv}) and
+    clean-ancilla equivalence agree? Compute the unstable groups $\RCA(\Lambda,A)/\Circ(\Lambda,A)$,
+    and determine whether they are abelian and how they depend on parity of $|A_x|$.
+  \item \textbf{Periodic-point invariants.} Determine which invariants of the action on periodic
+    points (signs, gyration numbers) are circuit invariants in the unstable TI problem, and whether
+    any survive stabilization.
+  \item \textbf{Linear and affine automata over rings.} Extend Proposition~\ref{prop:linear} to
+    $\Z/N$ and other finite rings, taking coarse-graining into account, and decide whether
+    linear RCA that are nonlinear circuits are linear circuits.
+  \item \textbf{Computability.} Given the local rule of a TI RCA, is it decidable whether it is a
+    circuit (stably, or of a given depth)? In $d\ge2$ reversibility itself is undecidable
+    \cite{Kari90,Kari94}; does the class in $\Cl^{TI}_d$ depend computably on the rule when it is
+    known to be reversible?
+  \item \textbf{Functoriality and geometry.} Is $\Lambda\mapsto\Cl(\Lambda)$ a coarse-geometric
+    invariant? Is there a ``loop space'' relation $\Cl(\Z^{d})\cong\Cl(\Z^{d+1})$-type statement
+    (an $\Omega$-spectrum structure), as has been suggested in the quantum setting
+    (cf.\ \cite{FHH})? What are the
+    classical analogs of the boundary maps used there?
+\end{enumerate}
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{AmorosoPatt}
+S.~Amoroso and Y.~N.~Patt,
+\emph{Decision procedures for surjectivity and injectivity of parallel maps for tessellation
+structures},
+J.\ Comput.\ System Sci.\ \textbf{6} (1972), 448--464.
+
+\bibitem{ANW}
+P.~Arrighi, V.~Nesme, and R.~Werner,
+\emph{Unitarity plus causality implies localizability},
+J.\ Comput.\ System Sci.\ \textbf{77} (2011), 372--378.
+
+\bibitem{BHS}
+H.~Bass, A.~Heller, and R.~G.~Swan,
+\emph{The Whitehead group of a polynomial extension},
+Publ.\ Math.\ IH\'ES \textbf{22} (1964), 61--79.
+
+\bibitem{BLR}
+M.~Boyle, D.~Lind, and D.~Rudolph,
+\emph{The automorphism group of a shift of finite type},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{306} (1988), 71--114.
+
+\bibitem{DurandLose}
+J.~Durand-Lose,
+\emph{Representing reversible cellular automata with reversible block cellular automata},
+Discrete Math.\ Theor.\ Comput.\ Sci.\ Proc.\ \textbf{AA} (2001), 145--154.
+
+\bibitem{FreedmanHastings}
+M.~Freedman and M.~B.~Hastings,
+\emph{Classification of quantum cellular automata},
+Comm.\ Math.\ Phys.\ \textbf{376} (2020), 1171--1222.
+
+\bibitem{GNVW}
+D.~Gross, V.~Nesme, H.~Vogts, and R.~F.~Werner,
+\emph{Index theory of one dimensional quantum walks and cellular automata},
+Comm.\ Math.\ Phys.\ \textbf{310} (2012), 419--454.
+
+\bibitem{HaahClifford}
+J.~Haah,
+\emph{Clifford quantum cellular automata: trivial group in 2D and Witt group in 3D},
+J.\ Math.\ Phys.\ \textbf{62} (2021), 092202.
+
+\bibitem{FHH}
+M.~Freedman, J.~Haah, and M.~B.~Hastings,
+\emph{The group structure of quantum cellular automata},
+arXiv:1910.07998.
+
+\bibitem{HFH}
+J.~Haah, L.~Fidkowski, and M.~B.~Hastings,
+\emph{Nontrivial quantum cellular automata in higher dimensions},
+Comm.\ Math.\ Phys.\ \textbf{398} (2023), 469--540.
+
+\bibitem{Hedlund}
+G.~A.~Hedlund,
+\emph{Endomorphisms and automorphisms of the shift dynamical system},
+Math.\ Systems Theory \textbf{3} (1969), 320--375.
+
+\bibitem{Kari90}
+J.~Kari,
+\emph{Reversibility of 2D cellular automata is undecidable},
+Physica D \textbf{45} (1990), 379--385.
+
+\bibitem{Kari94}
+J.~Kari,
+\emph{Reversibility and surjectivity problems of cellular automata},
+J.\ Comput.\ System Sci.\ \textbf{48} (1994), 149--182.
+
+\bibitem{Kari96}
+J.~Kari,
+\emph{Representation of reversible cellular automata with block permutations},
+Math.\ Systems Theory \textbf{29} (1996), 47--61.
+
+\bibitem{SchumacherWerner}
+B.~Schumacher and R.~F.~Werner,
+\emph{Reversible quantum cellular automata},
+arXiv:quant-ph/0405174 (2004).
+
+\bibitem{Suslin}
+A.~A.~Suslin,
+\emph{On the structure of the special linear group over polynomial rings},
+Math.\ USSR Izv.\ \textbf{11} (1977), 221--238.
+
+\bibitem{ToffoliMargolus}
+T.~Toffoli and N.~Margolus,
+\emph{Invertible cellular automata: a review},
+Physica D \textbf{45} (1990), 229--253.
+
+\end{thebibliography}
+
+\end{document}
