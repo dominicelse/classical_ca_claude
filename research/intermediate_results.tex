@@ -648,6 +648,43 @@ detected by a conserved flux.
   $U\times(Y_U\times Y_V)\cong Y_U\times Y_V\cong\prod_kF^{(k)}$, which is full.
 \end{remark}
 
+
+\begin{lemma}[Stacks]\label{lem:stack}
+  Let $X=\prod_{k\in\Z}X_k$ be an object on $\Z^2$ with $X_k$ a one-dimensional object
+  supported on the row $\{x_2=k\}$ (a \emph{stack}). If $X$ is a direct factor of a full object,
+  then every $X_k$ is full, with a bi-local bijection of radius bounded independently of $k$.
+  Hence $X$ is full.
+\end{lemma}
+
+\begin{proof}
+  Let $X\times Y\cong F$ have radius $r$. For a box $P$ the annulus count of $X$ is a product
+  over rows: for each row $k$ crossing $P$ one gets a factor $c_k^{\rm l}(o_k^{\rm l},i_k^{\rm l})\,
+  c_k^{\rm r}(i_k^{\rm r},o_k^{\rm r})$ (cut counts of $X_k$ at the left and right sides of $P$, with
+  outer and inner data), and rows meeting only the top or bottom of the gap contribute factors
+  depending on outer data alone. These factors are positive functions of disjoint sets of
+  variables. By Lemma~\ref{lem:annulus} their product has rank one in (inner, outer), so each
+  $c_k^{\rm l},c_k^{\rm r}$ has rank one. Thus each $X_k$ satisfies gluing, rank one and the
+  Markov property at every cut, with constants depending only on $r$, and the proof of
+  Theorem~\ref{thm:1dfull} (which used only these three properties and closedness) shows that
+  $X_k$ is full with radius $O(r)$.
+\end{proof}
+
+\begin{remark}[Rotating the cut]\label{rem:rotate}
+  One may try to compute $[\sigma_U]$ by cutting the three-dimensional RCA $\sigma_U$ along
+  $\{x_1=0\}$ and applying Proposition~\ref{prop:objshift}(c): $[\sigma_U]=\pm[\sigma_{U^{(1)}}]$,
+  where $U^{(1)}$ is the boundary object, a direct factor on the $(x_2,x_3)$-plane. A direct
+  computation shows that $U^{(1)}$ is a \emph{chain} along $x_3$. Its links are the near-right
+  objects $\mathsf B'_\Phi(\rho^U_j,\rho^V_j)$ of $\Phi$ in layer $j$, and the far data
+  $(\rho^U_{k+1},\rho^V_k)$ constrained by the input of layer $k$. If the links decoupled,
+  $U^{(1)}$ would be a stack and Lemma~\ref{lem:stack} would give $[\sigma_U]=0$. They are coupled
+  exactly through the joint dependence of $\mathsf B'_\Phi$ on $U$- and $V$-data. Decoupling them
+  by a catalyst $\mathsf A'_\Phi(\lambda^\ast)$ in every layer turns $U^{(1)}\times\prod_j\mathsf A'_\Phi(\lambda^\ast)$
+  into a stack, so $[\sigma_U]=0$ would follow as soon as $\mathsf A'_\Phi(\lambda^\ast)$ is a
+  one-dimensional direct factor for one $\lambda^\ast$. This is the same input as in
+  Conjecture~\ref{conj:catalyst}: every route tried so far needs \emph{one} one-dimensional near
+  object of $\Phi$, in some presentation, to be a direct factor.
+\end{remark}
+
 \section{Status}
 
 By Propositions~\ref{prop:objshift} and \ref{prop:catalyst}, $\Cl(\Z^3)=0$ follows from the
