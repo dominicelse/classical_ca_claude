@@ -39,10 +39,12 @@
   (\texttt{rca\_modulo\_circuits.tex}). We prove: (1) the class of an RCA is invariant under
   conjugation by arbitrary RCA; (2) every RCA supported in a half-space is stably a circuit, in
   any dimension; (3) consequently, an RCA is stably a circuit if and only if it can be stably
-  \emph{blended} with the identity across a hyperplane. This reduces the computation of
-  $\Cl(\Z^d)$ to a single truncation problem. It gives a second proof that shifts are trivial
-  for $d\ge2$, and shows that products of slab-supported automata are trivial. The remaining
-  open step is discussed in Section~\ref{sec:open}.
+  \emph{blended} with the identity across a hyperplane. This gives a second proof that
+  shifts are trivial for $d\ge2$. (4) Every one-dimensional direct factor of a full object is
+  itself full, a classical analogue of $K_{-1}(\text{field})=0$. (5) Combining these,
+  $\Cl(\Z^2)=0$. (6) For $d\ge3$, $\Cl(\Z^d)=0$ follows from the statement that direct factors of
+  full objects on $\Z^{d-1}$ are stably full. The remaining step is discussed in
+  Section~\ref{sec:open}.
 \end{abstract}
 
 \section{Conventions}
@@ -214,27 +216,247 @@ is the same at every cut).
   slab-supported RCA (for two possibly offset slab decompositions), then $[\alpha]=0$.
 \end{remark}
 
-\section{What remains}\label{sec:open}
+\section{Objects and the cut lemma}\label{sec:objects}
 
-By Theorem~\ref{thm:blend}, alternative (a) of the goal ($\Cl(\Z^d)=0$ for all $d\ge2$) is
-equivalent to:
+To analyse the obstruction to blending we need sets of configurations that are not full
+products.
 
-\begin{conjecture}[Stable blending]\label{conj:blend}
-  For $d\ge2$, every RCA on $\Z^d$ is stably blendable across $\{x_d=0\}$.
-\end{conjecture}
+\begin{definition}[Objects]
+  An \emph{object} on a bounded-geometry metric space $M$ is a pair $(\mathcal A,X)$, where
+  $\mathcal A$ is a local structure on $M$ and $X\subseteq\Omega(\mathcal A)$ is any subset; we
+  write simply $X$. It is \emph{full} if $X=\Omega(\mathcal A)$. The product of objects is
+  $X\times Y\subseteq\Omega(\mathcal A\times\mathcal B)$. A bijection $\Phi:X\to Y$ is
+  \emph{bi-local of radius $r$} if $\Phi(x)_y$ depends only on $x|_{N_r(y)}$, and $\Phi^{-1}(y)_x$
+  only on $y|_{N_r(x)}$. We write $X\cong Y$ if such a $\Phi$ exists for some $r$. An object $X$ is
+  a \emph{direct factor} (of a full object) if $X\times Y\cong F$ with $F$ full, and \emph{stably
+  full} if $X\times Y\cong Q$ with $Y,Q$ full.
+\end{definition}
 
-Heuristically, the obstruction to blending is a boundary object living on the hyperplane
-$\partial H\cong\Z^{d-1}$. In $d=1$ it is the index, an element of $\Q^\times_{>0}$ measuring a
-mismatch of information content at the boundary point. In $d\ge2$ one expects a mismatch
-``density'' on $\Z^{d-1}$, i.e.\ an element of a $K_0$-type group of local structures on
-$\Z^{d-1}$ up to RCA-isomorphism and stabilization. That group vanishes once unbounded ancillas
-are allowed: for any local structure $A$ on $\Z^k$, $k\ge1$, there is $B$ with an RCA
-$A\times B\to B$, obtained by routing information to infinity along one coordinate direction
-(the flow across the cut at $x_1=t$ grows linearly in $|t|$, which is allowed because $|B_x|$ may
-grow exponentially). The missing ingredient is a classical replacement for the support/boundary
-algebras of the quantum theory. Classically, the image $\alpha^*(\mathcal{F}_H)$ of the functions
-on $H$ corresponds to an equivalence relation on configurations of a strip around $\partial H$,
-an intersection of local equivalence relations. One needs to show that, after stabilization, it
-is induced by a product decomposition of local alphabets, which would give a classical
-``boundary local structure'' to which the routing argument applies.
+An RCA is a bi-local bijection $\Omega(A)\to\Omega(A)$. Regrouping sites into blocks of bounded
+diameter, and moving the alphabet of a site to another site at bounded distance, are bi-local.
+For a strip $\Z\times I$ in $\Z^2$ with $I$ a finite interval, $\Omega(A|_{\Z\times I})$ is regarded
+as a full object on the line $\Z$, with alphabet $\prod_{u\in I}A_{(t,u)}$ at $t$; this regrouping
+is bi-local.
+
+\begin{lemma}[Cut lemma]\label{lem:cut}
+  Let $\Phi:W\to F$ be bi-local of radius $r$, with $F=\Omega(\mathcal F)$ full, on $M$. Let
+  $P\subseteq M$, $Q=M\setminus P$, $P^-=\{x:N_r(x)\subseteq P\}$, $Q^-=\{x:N_r(x)\subseteq Q\}$, and
+  $G=M\setminus(P^-\cup Q^-)$ (the \emph{gap}). Let $W_{P^-}=\{w|_{P^-}:w\in W\}$ and similarly
+  $W_{Q^-}$. For $\lambda\in W_{P^-}$ and $\rho\in W_{Q^-}$ put
+  \[
+    W(\lambda,\rho)=\{w\in W:\ w|_{P^-}=\lambda,\ w|_{Q^-}=\rho\},
+  \]
+  \[
+    \mathsf A(\lambda)=\{g\in\Omega(\mathcal F|_P):\ \Phi^{-1}(g,h)|_{P^-}=\lambda\},\qquad
+    \mathsf B(\rho)=\{h\in\Omega(\mathcal F|_Q):\ \Phi^{-1}(g,h)|_{Q^-}=\rho\}.
+  \]
+  (The conditions do not depend on the other argument.) Then:
+  \begin{enumerate}[label=(\alph*)]
+    \item $\Phi$ restricts to a bijection $W(\lambda,\rho)\to\mathsf A(\lambda)\times\mathsf B(\rho)$.
+      In particular $W(\lambda,\rho)\neq\emptyset$ for \emph{all} $\lambda\in W_{P^-}$,
+      $\rho\in W_{Q^-}$.
+    \item Every $g\in\mathsf A(\lambda)$ agrees with a fixed configuration $g_\lambda$ on
+      $P\setminus N_{2r}(Q)$, so $\mathsf A(\lambda)=\{g_\lambda\}\times\mathsf A'(\lambda)$ with
+      $\mathsf A'(\lambda)\subseteq\Omega(\mathcal F|_{P\cap N_{2r}(Q)})$; and $\mathsf A'(\lambda)$ depends
+      only on $\lambda|_{N_{4r}(G)}$. Similarly for $\mathsf B$.
+    \item The set $W_G(\lambda,\rho)=\{w|_G:w\in W(\lambda,\rho)\}$ depends only on
+      $\lambda|_{N_{4r}(G)}$ and $\rho|_{N_{4r}(G)}$, and $w|_G\mapsto
+      \Phi(w)|_{N_{2r}(G)}$ is a bijection $W_G(\lambda,\rho)\to\mathsf A'(\lambda)\times\mathsf B'(\rho)$,
+      bi-local of radius $3r$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  For $w\in W$ and $f=\Phi(w)=(g,h)\in\Omega(\mathcal F|_P)\times\Omega(\mathcal F|_Q)$, the
+  restriction $w|_{P^-}$ depends only on $g$, and $w|_{Q^-}$ only on $h$. Since $F$ is a full
+  product, $\Phi^{-1}$ maps $\mathsf A(\lambda)\times\mathsf B(\rho)$ onto $W(\lambda,\rho)$. Both
+  factors are nonempty when $\lambda,\rho$ are restrictions of elements of $W$, which gives (a).
+  For (b), $f_y$ with $y\in P\setminus N_{2r}(Q)$ depends on $w|_{N_r(y)}\subseteq P^-$, hence on
+  $\lambda$ alone. The remaining condition defining $\mathsf A'(\lambda)$ is that
+  $\Phi^{-1}(g_\lambda,g',h)_x=\lambda_x$ for $x\in P^-\cap N_{2r}(Q)$; it involves only $g_\lambda$ on
+  $N_{3r}(Q)$, which is determined by $\lambda|_{N_{4r}(G)}$, and $\lambda$ on
+  $N_{2r}(Q)$. Part (c) follows: $w|_G$ depends on $f|_{N_r(G)}$, and $f|_{N_{2r}(G)}$ on
+  $w|_{N_{3r}(G)}$.
+\end{proof}
+
+\section{One-dimensional direct factors are full}\label{sec:1dfull}
+
+\begin{lemma}\label{lem:rank1}
+  Let $M=(M_{ij})$ be a finite matrix of positive integers of rank one. Then $M=uv^{\mathsf T}$
+  with $u,v$ vectors of positive integers.
+\end{lemma}
+
+\begin{proof}
+  Let $v$ be the first row divided by the gcd of its entries. Each row is a positive rational
+  multiple $t_iv$ of $v$. Since the entries of $v$ are coprime and $t_iv$ is integral, $t_i$ is
+  an integer.
+\end{proof}
+
+\begin{theorem}\label{thm:1dfull}
+  Let $U,V$ be objects on $\Z$ with $U\times V\cong F$ full. Then $U$ is isomorphic, by a bi-local
+  bijection, to a full object.
+\end{theorem}
+
+\begin{proof}
+  Let $\Phi:W=U\times V\to F$ have radius $r$. For a cut $c\in\Z$ apply Lemma~\ref{lem:cut} with
+  $P=(-\infty,c)$, so the gap is $[c-r,c+r)$. Write $\lambda=(\lambda_U,\lambda_V)$ and
+  $\rho=(\rho_U,\rho_V)$. Since $W$ is a product, $W_{P^-}=U_{P^-}\times V_{P^-}$ and
+  $W(\lambda,\rho)=U(\lambda_U,\rho_U)\times V(\lambda_V,\rho_V)$, with the obvious notation. All sets
+  involved are finite, and by Lemma~\ref{lem:cut}(a)
+  \[
+    |U(\lambda_U,\rho_U)|\,|V(\lambda_V,\rho_V)|=|\mathsf A(\lambda)|\,|\mathsf B(\rho)|>0 .
+  \]
+  Fixing $\lambda_V,\rho_V$ shows that $N_c(\lambda_U,\rho_U):=|U(\lambda_U,\rho_U)|$ is a product
+  of a function of $\lambda_U$ and a function of $\rho_U$:
+  \begin{enumerate}[label=(\roman*)]
+    \item \emph{(gluing)} every $\lambda_U\in U_{P^-}$ is compatible with every $\rho_U\in U_{Q^-}$;
+    \item \emph{(rank one)} $N_c(\lambda,\rho)N_c(\lambda',\rho')=N_c(\lambda,\rho')N_c(\lambda',\rho)$;
+    \item \emph{(Markov)} by Lemma~\ref{lem:cut}(c), applied to $W$ and then projected to $U$, the
+      set of gap fillings $U_G(\lambda_U,\rho_U)$ depends only on $\lambda_U|_{[c-5r,c-r)}$ and
+      $\rho_U|_{[c+r,c+5r)}$.
+  \end{enumerate}
+  Now fix $L\ge 12r$, cuts $c_j=jL$, gaps $G_j=[c_j-r,c_j+r)$ and cores
+  $C_j=[c_j+r,c_{j+1}-r)$. Let $K_j=\{u|_{C_j}:u\in U\}$. By (iii), for $\kappa\in K_{j-1}$ and
+  $\kappa'\in K_j$ the set $\mathcal G_j(\kappa,\kappa')$ of fillings of $G_j$ compatible with any
+  $u$ having cores $\kappa,\kappa'$ is well defined, and by (i) it is nonempty.
+
+  \emph{Claim: $u\mapsto\big((u|_{C_j})_j,(u|_{G_j})_j\big)$ is a bijection from $U$ onto the set of
+  sequences $(\kappa_j,g_j)$ with $\kappa_j\in K_j$ and $g_j\in\mathcal G_j(\kappa_{j-1},\kappa_j)$.}
+  Injectivity is clear. For surjectivity, extend a valid finite stretch one block at a time: if
+  $u\in U$ realizes the data on $C_a\cup G_{a+1}\cup\dots\cup C_b$, pick $u'\in U$ with
+  $u'|_{C_{b+1}}=\kappa_{b+1}$; at the cut $c_{b+1}$, the left part of $u$ and the right part of $u'$
+  glue with gap filling $g_{b+1}$ by (i) and (iii). Finally use compactness: $U=\mathrm{pr}_U\Phi^{-1}(F)$
+  is closed, because $\Phi^{-1}$ is continuous and $F$ is compact.
+
+  By (ii), the positive integer matrix $M_j(\kappa,\kappa')=|\mathcal G_j(\kappa,\kappa')|$ on
+  $K_{j-1}\times K_j$ has rank one, so $M_j=u_jv_j^{\mathsf T}$ by Lemma~\ref{lem:rank1}. Choose
+  bijections $\beta_j(\kappa,\kappa'):[u_j(\kappa)]\times[v_j(\kappa')]\to\mathcal G_j(\kappa,\kappa')$
+  and put
+  \[
+    E_j=\{(\kappa,q,p):\ \kappa\in K_j,\ q\in[v_j(\kappa)],\ p\in[u_{j+1}(\kappa)]\},
+  \]
+  a finite set placed at the site $c_j$. The map sending $u$ to
+  $\big((\kappa_j,q_j,p_{j+1})\big)_j$, where $(p_j,q_j)=\beta_j(\kappa_{j-1},\kappa_j)^{-1}(g_j)$, is a
+  bijection $U\to\prod_jE_j$: every element of $\prod_jE_j$ determines valid data
+  $g_j=\beta_j(\kappa_{j-1},\kappa_j)(p_j,q_j)$. It is bi-local of radius at most $3L$.
+\end{proof}
+
+\begin{remark}
+  The theorem is a classical analogue of the vanishing of $K_{-1}$ of a field. It fails for
+  objects that are not direct factors: the golden-mean shift satisfies (i) and (iii) but not
+  (ii).
+\end{remark}
+
+\section{\texorpdfstring{$\Cl(\Z^2)=0$}{C(Z2)=0}}\label{sec:2d}
+
+\begin{theorem}\label{thm:2d}
+  Every RCA on $\Z^2$ is stably a circuit: $\Cl(\Z^2)=0$.
+\end{theorem}
+
+\begin{proof}
+  Let $\alpha\in\RCA(\Z^2,A)$, $\Omega=\Omega(A)$, and let $r\ge1$ bound the spreads of $\alpha$
+  and $\alpha^{-1}$. Write $x=(t,u)$. For an interval $I$ let $\Omega_I=\Omega(A|_{\Z\times I})$,
+  regarded as a full object on the $t$-line.
+
+  \emph{Step 1: the boundary object.} Apply Lemma~\ref{lem:cut} to $\Phi=\alpha$, $W=F=\Omega$ and
+  $P=\{u<0\}$. The gap is $\Z\times[-r,r)$. Since $W$ is full, $W_G(\lambda,\rho)=\Omega_{[-r,r)}=:S$
+  for all $\lambda\in\Omega_{(-\infty,-r)}$ and $\rho\in\Omega_{[r,\infty)}$. By
+  Lemma~\ref{lem:cut}(c),
+  \[
+    \iota_{\lambda,\rho}:\ S\to\mathsf A'(\lambda)\times\mathsf B'(\rho),\qquad
+    m\mapsto\alpha(\lambda,m,\rho)|_{\Z\times[-2r,2r)},
+  \]
+  is a bi-local bijection of objects on the $t$-line, of radius $3r$, depending locally on
+  $\lambda$ and $\rho$. Fix $\rho_0$. Then $\mathsf B'(\rho_0)$ is a direct factor of the full
+  object $S$, so by Theorem~\ref{thm:1dfull} there is a full object $Q$ on the $t$-line and a
+  bi-local bijection $\zeta:\mathsf B'(\rho_0)\to Q$. Place $Q_t$ at the site $(t,0)$.
+
+  \emph{Step 2: a transverse conveyor.} Let $P=\Omega_{[0,r)}$, a full object on the $t$-line, and
+  let $\widehat X$ be the ancilla structure on $\Z^2$ with alphabet $P_t\times Q_t$ at $(t,j)$ for
+  every $j\in\Z$; write $P^{(j)},Q^{(j)}$ for the two tapes on row $j$. Define a bi-local
+  bijection $\Psi:P\times\Omega(\widehat X)\to Q\times\Omega(\widehat X)$ by moving the content of $P$
+  to $P^{(1)}$ and of $P^{(j)}$ to $P^{(j+1)}$ for $j\ge1$, moving $Q^{(1)}$ to $Q$ and $Q^{(j+1)}$ to
+  $Q^{(j)}$ for $j\ge1$, and fixing all tapes on rows $j\le0$. Away from rows $\le1$, $\Psi$ acts as
+  the RCA $\hat h$ of $\Omega(\widehat X)$ that shifts every $P$-tape up by one row and every
+  $Q$-tape down by one row. The automaton $\hat h$ is a product over columns
+  $t$ of RCA supported on the line $\{t\}\times\Z$, so $[\hat h]=0$ by
+  Corollary~\ref{cor:slab} (in direction $x_1$, with $L=1$).
+
+  \emph{Step 3: the blend.} Define $\beta$ on $\Omega\times\Omega(Q)\times\Omega(\widehat X)$ as
+  follows. Given $(s,q,\hat x)$, let $f=\alpha(s)$, $\lambda=s|_{u<-r}$ and
+  $a=f|_{\Z\times[-2r,0)}\in\mathsf A'(\lambda)$. Let
+  $m'=\iota_{\lambda,\rho_0}^{-1}(a,\zeta^{-1}q)\in S=\Omega_{[-r,0)}\times\Omega_{[0,r)}$, and write
+  $m'=(m'_-,m'_+)$. Set
+  \[
+    \beta(s,q,\hat x)=\Big(\ \underbrace{\lambda}_{u<-r},\ \underbrace{m'_-}_{-r\le u<0},\
+    \underbrace{f|_{u\ge0}}_{u\ge0},\ \Psi(m'_+,\hat x)\ \Big).
+  \]
+  This is a bijection: from the output one recovers $\lambda$, then $(m'_+,\hat x)$ from $\Psi^{-1}$,
+  then $m'$, then $(a,q)$ from $\iota_{\lambda,\rho_0}$ and $\zeta$, then $f|_{u<0}=(g_\lambda,a)$ by
+  Lemma~\ref{lem:cut}(b), and finally $s=\alpha^{-1}(f)$. Here $f|_{u\ge0}$ ranges freely because
+  $\Omega$ is full. All steps are local with radii bounded in terms of $r$ and the radius of
+  $\zeta$, so $\beta$ is an RCA.
+
+  For $u<-r$, $\beta$ is the identity (the tapes of $Q$ and of rows $\le0$ of $\widehat X$ lie at
+  $u\ge0$ or are untouched). For $u\ge2$ (rows above the support of $Q$ and $P^{(1)}$), and on the
+  $\Omega$-tape for $u\ge0$, $\beta$ agrees with $\alpha\otimes\id_Q\otimes\hat h$. Let
+  $\Gamma=\alpha\otimes\id_Q\otimes\hat h$ and $\gamma=\beta^{-1}\Gamma$. As in the proof of
+  Theorem~\ref{thm:blend}, $\gamma$ is the identity at sites with $u$ larger than a constant. So
+  $\beta$ and $\gamma$ are supported in half-spaces (Lemma~\ref{lem:support}), and
+  Theorem~\ref{thm:halfspace} gives $[\beta]=[\gamma]=0$. Hence
+  \[
+    [\alpha]+[\hat h]=[\Gamma]=[\beta]+[\gamma]=0,
+  \]
+  and $[\alpha]=0$.
+\end{proof}
+
+\begin{remark}
+  In $d=1$ the same construction goes through with points in place of lines: $\mathsf B'(\rho_0)$,
+  $P$ and $Q$ are finite sets, and $\hat h$ becomes a product of partial shifts on $\Z$, which is
+  not trivial. One recovers $[\alpha]=-[\hat h]$, the GNVW index in the form
+  $\operatorname{ind}\alpha=|P|/|Q|$ up to the conventions on direction. In $d=2$ the only one-dimensional input
+  is Theorem~\ref{thm:1dfull}, which is where finiteness of alphabets (integrality of counts)
+  enters.
+\end{remark}
+
+\section{Higher dimensions: reduction to a statement about objects}\label{sec:open}
+
+The proof of Theorem~\ref{thm:2d} used the dimension of the boundary only through
+Theorem~\ref{thm:1dfull}. Verbatim, with the line replaced by the hyperplane $\{x_d=0\}$ and
+$\Omega_I$ by slabs $\Z^{d-1}\times I$, it gives:
+
+\begin{proposition}\label{prop:reduction}
+  Let $d\ge2$, and suppose that every direct factor of a full object on $\Z^{d-1}$ is stably full.
+  Then $\Cl(\Z^d)=0$.
+\end{proposition}
+
+\begin{proof}
+  In Step 1 we get $\mathsf B'(\rho_0)\times Y\cong Q$ with $Y,Q$ full on $\Z^{d-1}$. Then
+  $\mathsf A'(\lambda)\times Q\cong S\times Y$, and in Step 2 one takes $P=\Omega_{[0,r)}\times Y$.
+  The rest is unchanged. The automaton $\hat h$ is now a product over the hyperplanes
+  $\{x_1=t\}$, which is still trivial.
+\end{proof}
+
+Call this hypothesis $\mathrm S(d-1)$. Theorem~\ref{thm:1dfull} is $\mathrm S(1)$ in a strong
+form. Conversely, a direct factor $U$ of $F$ on $\Z^{m}$ that is not stably full would give a
+natural candidate for a nontrivial class in $\Cl(\Z^{m+1})$: write $F\cong U\times V$ in each layer
+$\{x_{m+1}=k\}$ and shift the $U$-part by one layer. So alternative (a) of the goal reduces to
+$\mathrm S(m)$ for all $m\ge2$.
+
+For $m\ge2$, cutting a direct factor $U$ along a hyperplane of $\Z^m$ with Lemma~\ref{lem:cut}
+gives, exactly as in the proof of Theorem~\ref{thm:1dfull}, gluing, Markov, and rank-one
+relations. However, the gap objects are now $(m-1)$-dimensional, so the counts become objects:
+\[
+  \mathsf A(\lambda)\times\mathsf B(\rho)\ \cong\ U(\lambda_U,\rho_U)\times V(\lambda_V,\rho_V).
+\]
+From these one obtains, with $\lambda_0,\rho_0$ fixed,
+\[
+  U\times U(\lambda_0,\rho_0)\times V(\lambda_0,\rho_0)^2\ \cong\ \widetilde U_-\times\widetilde U_+\times
+  V(\lambda_0,\rho_0)^2,
+\]
+where $\widetilde U_\pm$ are the half-space objects obtained by freezing $U$ far on the other side.
+Half-space direct factors are stably full by an object version of the half-space swindle,
+translating copies into the half-space. So $\mathrm S(m)$ would follow from $\mathrm S(m-1)$ if
+the $(m-1)$-dimensional gap objects (such as $U(\lambda_0,\rho_0)$ or $\mathsf A(\lambda_0)$) are
+direct factors. That is the remaining point.
 \end{document}
