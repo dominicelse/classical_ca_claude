@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\renewcommand{\labelitemi}{$\bullet$}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\RCA}{\mathsf{RCA}}
+\newcommand{\Cl}{\mathcal{C}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{Research notes: reversible classical cellular automata modulo circuits\\
+\large Intermediate results towards computing $\Cl(\Z^d)$ for $d\ge2$}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  Working notes towards the classification of reversible classical cellular automata (RCA) on
+  $\Z^d$ modulo circuits, with stabilization by ancillas of arbitrary, spatially varying and
+  unbounded finite size. Definitions and notation are as in the main note
+  (\texttt{rca\_modulo\_circuits.tex}). We prove: (1) the class of an RCA is invariant under
+  conjugation by arbitrary RCA; (2) every RCA supported in a half-space is stably a circuit, in
+  any dimension; (3) consequently, an RCA is stably a circuit if and only if it can be stably
+  \emph{blended} with the identity across a hyperplane. This reduces the computation of
+  $\Cl(\Z^d)$ to a single truncation problem. It gives a second proof that shifts are trivial
+  for $d\ge2$, and shows that products of slab-supported automata are trivial. The remaining
+  open step is discussed in Section~\ref{sec:open}.
+\end{abstract}
+
+\section{Conventions}
+
+$\Lambda=\Z^d$ with the $\ell^\infty$ metric. A \emph{local structure} $A$ assigns a finite
+nonempty set $A_x$ to each $x$, with no bound on $|A_x|$. RCA, circuits, stacking $\otimes$ and
+stable equivalence $\sim$ are as in the main note, and $\Cl(\Z^d)$ is the abelian group of stable
+classes, with $[\alpha\circ\beta]=[\alpha]+[\beta]=[\alpha\otimes\beta]$ and circuits trivial.
+For $X\subseteq\Lambda$ write $N_c(X)=\{y:\dist(y,X)\le c\}$.
+
+\begin{definition}[Support]
+  An RCA $\alpha$ on $A$ is \emph{supported in} $U\subseteq\Lambda$ if
+  $\alpha=\alpha'\times\id_{\Lambda\setminus U}$ for a bijection $\alpha'$ of
+  $\prod_{x\in U}A_x$. In that case $\alpha'$ is itself an RCA on $U$ (with the same spread).
+\end{definition}
+
+\begin{lemma}\label{lem:support}
+  Let $\gamma$ be an RCA of spread $\rho$ such that $\gamma(s)_z=s_z$ for all $s$ and all
+  $z\notin U$. Then $\gamma$ is supported in $N_\rho(U)$.
+\end{lemma}
+
+\begin{proof}
+  The values $\gamma(s)|_U$ depend only on $s|_{N_\rho(U)}$, and all other values are unchanged.
+  Hence $\gamma=\gamma'\times\id$ with $\gamma'(t)=(\text{the }U\text{-part of }\gamma(t,\ast),\,
+  t|_{N_\rho(U)\setminus U})$ for $t\in\Omega(A|_{N_\rho(U)})$, which is well defined and
+  independent of $\ast$. Since $\gamma$ is a bijection and $\gamma=\gamma'\times\id$, $\gamma'$
+  is a bijection. Its inverse is local, because $\gamma^{-1}=(\gamma')^{-1}\times\id$ has spread
+  at most $\rho$.
+\end{proof}
+
+\section{Conjugation invariance}
+
+\begin{lemma}\label{lem:conj}
+  Let $\tau:\Omega(X)\to\Omega(Y)$ be an RCA between local structures and
+  $\Gamma\in\RCA(\Lambda,X)$. Then $[\tau\Gamma\tau^{-1}]=[\Gamma]$ in $\Cl(\Lambda)$.
+\end{lemma}
+
+\begin{proof}
+  Define $W:\Omega(X\times Y)\to\Omega(X\times Y)$ by $W(x,y)=(\tau^{-1}y,\tau x)$. This is an RCA
+  and an involution. A direct check gives
+  \[
+    W\,(\Gamma\otimes\id_Y)\,W(x,y)=W(\Gamma\tau^{-1}y,\tau x)=(x,\tau\Gamma\tau^{-1}y),
+  \]
+  so $\id_X\otimes\tau\Gamma\tau^{-1}=W(\Gamma\otimes\id_Y)W^{-1}$. In the abelian group
+  $\Cl(\Lambda)$, classes of automata on the common structure $X\times Y$ add under composition,
+  so $[\tau\Gamma\tau^{-1}]=[W]+[\Gamma]-[W]=[\Gamma]$.
+\end{proof}
+
+\section{The half-space swindle}
+
+\begin{theorem}[Half-space swindle]\label{thm:halfspace}
+  Let $d\ge1$, $c\in\Z$ and $H=\{x\in\Z^d:x_d\ge c\}$. If an RCA $\alpha$ on $\Z^d$ is supported in
+  $H$, then $[\alpha]=0$ in $\Cl(\Z^d)$. The same holds for $\{x_d\le c\}$, and for half-spaces
+  in any coordinate direction.
+\end{theorem}
+
+\begin{proof}
+  Write $\alpha=\alpha'\times\id$ with $\alpha'$ an RCA on $A|_H$. For $k\ge0$ let $A^{(k)}$ be the
+  local structure
+  \[
+    A^{(k)}_x=\begin{cases}A_{x-ke_d}, & x_d\ge c+k,\\ \{\ast\}, & x_d<c+k,\end{cases}
+  \]
+  i.e.\ the restriction $A|_H$ translated by $ke_d$, padded with trivial alphabets. Let
+  $\alpha^{(k)}$ be the translate of $\alpha'$ by $ke_d$, acting on $A^{(k)}$; it is an RCA of the
+  same spread as $\alpha$. Under the on-site identification $A\cong A^{(0)}\times A^{(-)}$, where
+  $A^{(-)}_x=A_x$ for $x_d<c$ and $\{\ast\}$ otherwise, we have $\alpha=\alpha^{(0)}\otimes\id_{A^{(-)}}$,
+  so $[\alpha]=[\alpha^{(0)}]$. It therefore suffices to show $[\alpha^{(0)}]=0$. Put
+  $B=\prod_{k\ge1}A^{(k)}$. Since $A^{(k)}_x$ is trivial for $k>x_d-c$, each $B_x$ is a finite
+  product, so $B$ is a local structure (of unbounded size). Define
+  \[
+    \Gamma=\bigotimes_{k\ge0}\alpha^{(k)}\in\RCA(\Z^d,A^{(0)}\times B),\qquad
+    \Gamma'=\bigotimes_{k\ge1}\alpha^{(k)}\in\RCA(\Z^d,B).
+  \]
+  Both are RCA, since all factors have the same spread and act on disjoint tapes. Clearly
+  $\Gamma=\alpha^{(0)}\otimes\Gamma'$.
+
+  Let $\tau:\Omega(A^{(0)}\times B)\to\Omega(B)$ move the content of copy $k$ at site $x$ to copy $k+1$
+  at site $x+e_d$. This is well defined, since $A^{(k+1)}_{x+e_d}=A^{(k)}_x$. It is bijective
+  (copy $k'\ge1$ at $y$ comes from copy $k'-1$ at $y-e_d$), and $\tau$ and $\tau^{-1}$ have spread
+  $1$. By construction $\tau\alpha^{(k)}\tau^{-1}=\alpha^{(k+1)}$ on the relevant copy, so
+  $\tau\Gamma\tau^{-1}=\Gamma'$. By Lemma~\ref{lem:conj}, $[\Gamma']=[\Gamma]$, hence
+  \[
+    [\Gamma]=[\alpha^{(0)}\otimes\Gamma']=[\alpha^{(0)}]+[\Gamma']=[\alpha^{(0)}]+[\Gamma],
+  \]
+  and $[\alpha]=[\alpha^{(0)}]=0$.
+\end{proof}
+
+\begin{remark}
+  In $d=1$ this says that an RCA supported on a half-line is stably a circuit. This is consistent
+  with the GNVW index, which equals $1$ at a cut far outside the support, and hence at every cut.
+  The theorem uses ancillas of size growing linearly in the exponent with depth into $H$,
+  $|B_x|\approx\prod_{k\le x_d-c}|A_{x-ke_d}|$.
+\end{remark}
+
+\section{Reduction to blending}
+
+\begin{definition}[Blend]
+  Let $H=\{x_d\ge0\}$. A \emph{blend} of $\alpha\in\RCA(\Z^d,A)$ across $\partial H$ is an RCA
+  $\beta\in\RCA(\Z^d,A)$ and a constant $c$ such that
+  \[
+    \beta(s)_z=\alpha(s)_z\ \text{ for } z_d\ge c,\qquad
+    \beta(s)_z=s_z\ \text{ for } z_d\le -c,
+  \]
+  for all $s$. We say $\alpha$ is \emph{stably blendable} if $\alpha\otimes\id_B$ has a blend for
+  some ancilla $B$.
+\end{definition}
+
+\begin{theorem}\label{thm:blend}
+  Let $d\ge1$. For $\alpha\in\RCA(\Z^d,A)$ the following are equivalent:
+  \begin{enumerate}[label=(\roman*)]
+    \item $[\alpha]=0$ in $\Cl(\Z^d)$;
+    \item $\alpha$ is stably blendable;
+    \item stably and modulo circuits, $\alpha=\beta\circ\gamma$ with $\beta$ supported in a
+      half-space $\{x_d\ge -c\}$ and $\gamma$ supported in $\{x_d\le c\}$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (i)$\Rightarrow$(ii). If $\alpha\otimes\id_B=C$ is a circuit (after relabeling, which preserves
+  blendability), let $C_H$ be the circuit obtained by keeping, in each layer, only the gates
+  whose support meets $\{x_d\ge0\}$. The value of $C(s)$ at $z$ depends only on gates within
+  distance $DR$ of $z$, where $D$ is the depth and $R$ the range of $C$. Hence $C_H(s)_z=C(s)_z$ for
+  $z_d\ge DR$, since all those gates meet $\{x_d\ge0\}$. Also $C_H(s)_z=s_z$ for $z_d<-(D+1)R$,
+  since every kept gate lies in $\{x_d\ge-R\}$, at distance more than $DR$ from such $z$. So $C_H$
+  is a blend.
+
+  (ii)$\Rightarrow$(iii). Replace $\alpha$ by $\alpha\otimes\id_B$, and let $\beta$ be a blend,
+  with $\rho$ a common bound on the spreads of $\alpha,\beta,\beta^{-1}$. By
+  Lemma~\ref{lem:support}, $\beta$ is supported in $\{x_d\ge -c-\rho\}$. Let
+  $\gamma=\beta^{-1}\alpha$. For $z_d\ge c+\rho$, put $t=\alpha(s)$. Then $\beta(s)$ and $t$ agree
+  on $N_\rho(z)$, so $\gamma(s)_z=\beta^{-1}(t)_z=\beta^{-1}(\beta(s))_z=s_z$. By
+  Lemma~\ref{lem:support} (with the spread of $\gamma$ at most $2\rho$), $\gamma$ is supported in
+  $\{x_d\le c+3\rho\}$, and $\alpha=\beta\gamma$.
+
+  (iii)$\Rightarrow$(i). By Theorem~\ref{thm:halfspace},
+  $[\alpha]=[\beta]+[\gamma]=0$.
+\end{proof}
+
+So $\Cl(\Z^d)=0$ if and only if every RCA on $\Z^d$ is stably blendable across a hyperplane. In
+$d=1$, blending is obstructed exactly by the GNVW index (index $\neq1$ prevents blending, since a
+blend agrees with the identity far to the left and with $\alpha$ far to the right, and the index
+is the same at every cut).
+
+\begin{corollary}[Slab products]\label{cor:slab}
+  Let $d\ge1$, $L\ge1$, and let $\alpha_u$ ($u\in\Z$) be RCA supported in the slabs
+  $S_u=\{uL\le x_d<(u+1)L\}$, with uniformly bounded spreads. Then
+  $\big[\bigotimes_u\alpha_u\big]=0$.
+\end{corollary}
+
+\begin{proof}
+  $\bigotimes_u\alpha_u=\big(\bigotimes_{u\ge0}\alpha_u\big)\circ\big(\bigotimes_{u<0}\alpha_u\big)$,
+  and the two factors are supported in $\{x_d\ge0\}$ and $\{x_d<0\}$ respectively.
+\end{proof}
+
+\begin{corollary}[Shifts, second proof]
+  For $d\ge2$ every partial shift $\sigma_v$ is trivial in $\Cl(\Z^d)$.
+\end{corollary}
+
+\begin{proof}
+  It suffices to treat $v=e_i$. Choose $j\neq i$ (possible since $d\ge2$). Then $\sigma_{e_i}$ is a
+  product of automata supported on the hyperplanes $\{x_j=u\}$, and Corollary~\ref{cor:slab},
+  applied in direction $j$ with $L=1$, gives the claim.
+\end{proof}
+
+\begin{remark}
+  More generally, if $\alpha$ preserves a decomposition of $\Z^d$ into parallel slabs (i.e.\ is a
+  product of slab-supported RCA), it is trivial. Combining with Theorem~\ref{thm:blend}, if, stably
+  and modulo circuits, $\alpha=\beta\circ\gamma$ with $\beta,\gamma$ each a product of
+  slab-supported RCA (for two possibly offset slab decompositions), then $[\alpha]=0$.
+\end{remark}
+
+\section{What remains}\label{sec:open}
+
+By Theorem~\ref{thm:blend}, alternative (a) of the goal ($\Cl(\Z^d)=0$ for all $d\ge2$) is
+equivalent to:
+
+\begin{conjecture}[Stable blending]\label{conj:blend}
+  For $d\ge2$, every RCA on $\Z^d$ is stably blendable across $\{x_d=0\}$.
+\end{conjecture}
+
+Heuristically, the obstruction to blending is a boundary object living on the hyperplane
+$\partial H\cong\Z^{d-1}$. In $d=1$ it is the index, an element of $\Q^\times_{>0}$ measuring a
+mismatch of information content at the boundary point. In $d\ge2$ one expects a mismatch
+``density'' on $\Z^{d-1}$, i.e.\ an element of a $K_0$-type group of local structures on
+$\Z^{d-1}$ up to RCA-isomorphism and stabilization. That group vanishes once unbounded ancillas
+are allowed: for any local structure $A$ on $\Z^k$, $k\ge1$, there is $B$ with an RCA
+$A\times B\to B$, obtained by routing information to infinity along one coordinate direction
+(the flow across the cut at $x_1=t$ grows linearly in $|t|$, which is allowed because $|B_x|$ may
+grow exponentially). The missing ingredient is a classical replacement for the support/boundary
+algebras of the quantum theory. Classically, the image $\alpha^*(\mathcal{F}_H)$ of the functions
+on $H$ corresponds to an equivalence relation on configurations of a strip around $\partial H$,
+an intersection of local equivalence relations. One needs to show that, after stabilization, it
+is induced by a product decomposition of local alphabets, which would give a classical
+``boundary local structure'' to which the routing argument applies.
+\end{document}
